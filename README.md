@@ -92,3 +92,7 @@ O motor foi derivado de **Cápsulas de Ascíria**, jogo do mesmo autor. As mudan
 - O progresso e a cápsula do jogador ficam no `localStorage` deste navegador.
 - Não há suporte a gamepad.
 - As notas "previsão × presente" refletem fontes consultadas em dezembro de 2026 e envelhecem.
+
+## Licença
+
+Código e textos originais do jogo: [MIT](LICENSE). Ficam fora da licença, cada um com os próprios termos: as fontes em `assets/fonts/` (SIL OFL, licenças incluídas), as citações curtas de terceiros nos artefatos, com autoria indicada, e o livro de Pekka Himanen, que é só resumido por paráfrase.

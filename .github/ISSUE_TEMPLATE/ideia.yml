@@ -1,0 +1,39 @@
+name: Ideia para o mural
+description: Deixe no mural do jogo o que você quer criar e dar ao mundo (o sétimo valor, a criatividade).
+title: "[Ideia] "
+labels: ["ideia"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Este formulário publica a sua ideia no **mural do Rumo ao Domingo** (https://lucasrikelmi.github.io/rumo-ao-domingo/mural.html).
+        O mural é público e mostra o seu usuário do GitHub junto com a ideia. **Não coloque dados pessoais** (telefone, e-mail, endereço).
+        Ideias ofensivas ou spam são removidas.
+  - type: input
+    id: nome
+    attributes:
+      label: Como quer ser chamado no mural (opcional)
+      description: Apelido ou primeiro nome. Se deixar vazio, aparece o seu usuário do GitHub.
+    validations:
+      required: false
+  - type: textarea
+    id: ideia
+    attributes:
+      label: Sua ideia
+      description: O que você quer criar e dar ao mundo? Um projeto, uma ferramenta, algo que faria por paixão.
+    validations:
+      required: true
+  - type: textarea
+    id: previsoes
+    attributes:
+      label: Previsões (opcional)
+      description: Até três previsões sobre trabalho, dinheiro ou rede, uma por linha.
+    validations:
+      required: false
+  - type: checkboxes
+    id: consentimento
+    attributes:
+      label: Publicação
+      options:
+        - label: Entendo que a ideia fica pública no mural, com o meu usuário do GitHub.
+          required: true

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modo leitura · Rumo ao Domingo</title>
+<meta name="description" content="Todo o conteúdo do jogo Rumo ao Domingo, sobre o livro A ética dos hackers, em texto acessível a leitores de tela e teclado.">
+<link rel="stylesheet" href="css/leitura.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <p><a href="index.html">Voltar para o jogo</a></p>
+  <h1>Rumo ao Domingo: modo leitura</h1>
+  <p class="sub">Todo o conteúdo do jogo em texto, na ordem do percurso, sem precisar andar pelo mapa. Funciona com leitor de tela, teclado e zoom do navegador.</p>
+</header>
+
+<main id="conteudo" tabindex="-1">
+  <section aria-labelledby="sobre-h">
+    <h2 id="sobre-h">Sobre</h2>
+    <p>Este jogo é um material complementar sobre o livro <cite>A ética dos hackers e o espírito da era da informação</cite>, de Pekka Himanen (Rio de Janeiro: Campus, 2001), com prólogo de Linus Torvalds e posfácio de Manuel Castells.</p>
+    <p>Cada parte abaixo corresponde a uma região do jogo. A ordem vai do Mosteiro da Sexta-feira, que representa a ética protestante do trabalho, até o Santuário do Domingo, que representa o sétimo valor da ética hacker.</p>
+    <p><strong>O que é real e o que é ficção.</strong> O resumo do livro é paráfrase, não transcrição. Guardiões, cartas, autores das cartas e inventários são fictícios. Linhas do tempo, artefatos, curiosidades e notas sobre o presente são reais e trazem fontes para conferir.</p>
+  </section>
+
+  <nav aria-labelledby="sumario-h">
+    <h2 id="sumario-h">Sumário</h2>
+    <ol id="sumario"></ol>
+  </nav>
+
+  <noscript><p>O conteúdo desta página é montado com JavaScript a partir dos dados do jogo. Ative o JavaScript para ler.</p></noscript>
+  <div id="regioes"></div>
+
+  <section aria-labelledby="fim-h">
+    <h2 id="fim-h">O Altar do Sétimo Dia</h2>
+    <p>No jogo, o Santuário do Domingo tem um altar onde você deixa a sua contribuição: algo que quer criar e dar ao mundo, com até três previsões. Ela fica guardada só no seu navegador. Para usar o altar, <a href="index.html">abra o jogo</a>.</p>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p>Material complementar da AED 3 de Sistemas Operacionais I, PUC Goiás, 2026. Código em HTML, CSS e JavaScript puros.</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/leitura.js"></script>
+</body>
+</html>

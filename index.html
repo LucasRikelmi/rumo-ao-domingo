@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rumo ao Domingo · um jogo sobre A ética dos hackers</title>
+<meta name="description" content="Jogo em pixel art sobre o livro A ética dos hackers e o espírito da era da informação, de Pekka Himanen: saia do Mosteiro da Sexta-feira e chegue ao Domingo. Tem modo leitura acessível.">
+<meta name="theme-color" content="#0e1018">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-state="boot">
+<a class="skip" href="leitura.html">Pular o jogo e ir para o modo leitura (acessível a leitores de tela)</a>
+<main id="game" tabindex="-1" aria-label="Rumo ao Domingo">
+  <canvas id="screen" aria-hidden="true"></canvas>
+
+  <!-- HUD -->
+  <header id="hud" hidden>
+    <div class="tag hud-place">
+      <strong id="hud-region">Rumo ao Domingo</strong>
+      <span id="hud-tech">Explore as regiões</span>
+    </div>
+    <div class="hud-right">
+      <div class="tag hud-count" aria-label="Progresso">
+        <span class="ico" data-ico="capsula" title="Cápsulas abertas"></span><b id="hud-caps">0/0</b>
+        <span class="ico" data-ico="disquete" title="Fragmentos encontrados"></span><b id="hud-frags">0/0</b>
+      </div>
+      <nav class="hud-btns" aria-label="Menu">
+        <button class="btn" id="b-map" type="button" aria-label="Mapa (M)" aria-keyshortcuts="M"><span class="ico" data-ico="mapa"></span><span class="lbl">Mapa</span></button>
+        <button class="btn" id="b-album" type="button" aria-label="Álbum de cápsulas (J)" aria-keyshortcuts="J"><span class="ico" data-ico="album"></span><span class="lbl">Álbum</span></button>
+        <button class="btn" id="b-sound" type="button" aria-label="Som"><span class="ico" id="b-sound-ico"></span><span class="lbl" id="b-sound-lbl">Som</span></button>
+        <button class="btn" id="b-help" type="button" aria-label="Ajuda (H)" aria-keyshortcuts="H"><span class="ico" data-ico="ajuda"></span><span class="lbl">Ajuda</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <div id="banner" aria-hidden="true"><h2 id="banner-t"></h2><p id="banner-s"></p></div>
+  <div id="prompt" class="tag" hidden></div>
+  <div id="toast" class="tag" role="status" hidden></div>
+  <p id="sr" class="sr" aria-live="polite"></p>
+
+  <!-- Diálogo -->
+  <section id="dialog" class="paper" hidden aria-label="Diálogo">
+    <div id="dlg-name" class="dlg-name"></div>
+    <p id="dlg-text" class="dlg-text"></p>
+    <div id="dlg-choices" class="dlg-choices" hidden></div>
+    <span id="dlg-next" class="dlg-next" aria-hidden="true"></span>
+  </section>
+
+  <!-- Controles de toque (aparecem em telas de toque) -->
+  <div id="touch">
+    <div id="stick" aria-hidden="true"><div id="knob"></div></div>
+    <button id="btn-a" type="button" aria-label="Ação"><span>A</span><small id="btn-a-lbl"></small></button>
+  </div>
+
+  <div id="flash"></div>
+
+  <!-- Título -->
+  <section id="title" aria-labelledby="t-h">
+    <div class="title-card">
+      <div id="t-emblem" class="emblem" aria-hidden="true"></div>
+      <h1 id="t-h">Rumo ao<br>Domingo</h1>
+      <p class="title-sub" id="t-sub">Um jogo sobre <cite>A ética dos hackers</cite>, de Pekka Himanen. Saia do Mosteiro da Sexta-feira, abra onze cápsulas e confira, em <span id="t-year">2026</span>, o que o livro de 2001 acertou.</p>
+      <div class="title-actions">
+        <button class="btn big" id="t-start" type="button" disabled>Gerando o mundo…</button>
+        <button class="btn big ghost-dark" id="t-new" type="button" hidden>Novo jogo</button>
+      </div>
+      <p class="title-keys kb">Setas ou WASD andam · E ou Espaço interagem · Shift corre · M mapa · J álbum</p>
+      <p class="title-keys tc">Direcional à esquerda para andar · botão A para falar, ler e abrir</p>
+      <p class="title-keys"><a href="leitura.html">Modo leitura</a>: todo o conteúdo em texto, sem precisar jogar.</p>
+    </div>
+  </section>
+
+  <!-- Modal: cápsula -->
+  <div id="m-capsule" class="modal" role="dialog" aria-modal="true" aria-labelledby="cap-tech" hidden>
+    <article class="capdoc">
+      <header class="cap-head">
+        <p id="cap-num"></p>
+        <h2 id="cap-tech"></h2>
+        <p id="cap-dates"></p>
+        <div class="seal" id="cap-seal" aria-hidden="true"></div>
+        <button class="x" type="button" data-close aria-label="Fechar">×</button>
+      </header>
+      <div class="cap-body" tabindex="-1">
+        <section class="cap-book">
+          <h3>O que o livro diz</h3>
+          <div id="cap-book"></div>
+        </section>
+        <section class="cap-letter">
+          <h3>Carta ao futuro</h3>
+          <div id="cap-letter"></div>
+          <p class="sig" id="cap-sig"></p>
+        </section>
+        <section class="cap-time">
+          <h3>Linha do tempo</h3>
+          <ol id="cap-line"></ol>
+        </section>
+        <section class="cap-art">
+          <h3 id="cap-art-t">Artefato</h3>
+          <div class="code"><button class="btn small" id="cap-copy" type="button">Copiar</button><pre><code id="cap-code"></code></pre></div>
+        </section>
+        <section class="cap-pred">
+          <h3>Previsões × realidade</h3>
+          <ul id="cap-pred"></ul>
+        </section>
+        <section class="cap-inv">
+          <h3>Inventário da cápsula</h3>
+          <ul id="cap-inv"></ul>
+        </section>
+        <section class="cap-src">
+          <h3>Fontes para conferir</h3>
+          <ul id="cap-src"></ul>
+        </section>
+        <p class="fine">Fictícios: carta, autoria, inventário e guardiões. Reais e com fonte: os marcos da linha do tempo, as citações e as notas sobre o presente. O resumo do livro é paráfrase, não transcrição.</p>
+      </div>
+    </article>
+  </div>
+
+  <!-- Modal: mapa -->
+  <div id="m-map" class="modal" role="dialog" aria-modal="true" aria-labelledby="map-t" hidden>
+    <div class="paper sheet">
+      <header class="sheet-head"><h2 id="map-t">Mapa</h2><p id="map-sum"></p></header>
+      <button class="x" type="button" data-close aria-label="Fechar">×</button>
+      <div class="map-wrap"><canvas id="map-cv" aria-label="Mapa do mundo"></canvas><div id="map-labels"></div></div>
+      <p class="legend"><span><i class="lg closed"></i>cápsula lacrada</span><span><i class="lg open"></i>cápsula aberta</span><span><i class="lg you"></i>você</span><span>Névoa: região ainda não visitada</span></p>
+    </div>
+  </div>
+
+  <!-- Modal: álbum -->
+  <div id="m-album" class="modal" role="dialog" aria-modal="true" aria-labelledby="album-t" hidden>
+    <div class="paper sheet wide">
+      <header class="sheet-head"><h2 id="album-t">Álbum de cápsulas</h2><p id="album-sum"></p></header>
+      <button class="x" type="button" data-close aria-label="Fechar">×</button>
+      <ol id="album-list" class="album"></ol>
+    </div>
+  </div>
+
+  <!-- Modal: ajuda -->
+  <div id="m-help" class="modal" role="dialog" aria-modal="true" aria-labelledby="help-t" hidden>
+    <div class="paper sheet">
+      <header class="sheet-head"><h2 id="help-t">Como jogar</h2></header>
+      <button class="x" type="button" data-close aria-label="Fechar">×</button>
+      <div class="help-grid">
+        <section>
+          <h3>Objetivo</h3>
+          <p>Cada região representa um valor ou uma ideia do livro <cite>A ética dos hackers</cite> e guarda uma cápsula lacrada num ano importante para essa ideia.</p>
+          <p>Fale com o guardião da região, acerte a pergunta e receba a chave. Na cápsula estão o resumo do capítulo, uma carta fictícia da época, a linha do tempo, um artefato e as teses do livro conferidas com o presente.</p>
+          <p>O Santuário do Domingo só se abre depois das outras dez cápsulas. Lá, o Altar do Sétimo Dia guarda a sua própria contribuição.</p>
+          <p>Prefere ler? O <a href="leitura.html">modo leitura</a> tem todo o conteúdo em texto.</p>
+        </section>
+        <section>
+          <h3>Controles</h3>
+          <dl class="keys">
+            <dt>Setas / WASD</dt><dd>andar (Shift corre)</dd>
+            <dt>E / Espaço</dt><dd>falar, ler, abrir, avançar</dd>
+            <dt>1 2 3</dt><dd>escolher resposta</dd>
+            <dt>M</dt><dd>mapa</dd>
+            <dt>J</dt><dd>álbum de cápsulas</dd>
+            <dt>Esc</dt><dd>fechar janela</dd>
+            <dt>Toque</dt><dd>direcional à esquerda, botão A à direita</dd>
+          </dl>
+        </section>
+        <section>
+          <h3>Sobre</h3>
+          <p>HTML, CSS e JavaScript puros, sem bibliotecas. Mapa, pixel art e música são gerados por código. Material complementar da AED 3 de Sistemas Operacionais I (PUC Goiás, 2026).</p>
+          <p id="help-save"></p>
+          <button class="btn small" id="h-reset" type="button">Apagar progresso</button>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Altar do Sétimo Dia -->
+  <div id="m-seal" class="modal" role="dialog" aria-modal="true" aria-labelledby="seal-t" hidden>
+    <div class="paper sheet narrow">
+      <header class="sheet-head"><h2 id="seal-t">Altar do Sétimo Dia</h2><p>O sétimo valor é a criatividade. Deixe a sua contribuição lacrada para o futuro.</p></header>
+      <button class="x" type="button" data-close aria-label="Fechar">×</button>
+      <form id="seal-form" novalidate>
+        <label for="own-name">Seu nome (opcional)</label>
+        <input id="own-name" maxlength="40" autocomplete="nickname">
+        <label for="own-msg">O que você quer criar e dar ao mundo?</label>
+        <textarea id="own-msg" maxlength="600" rows="4" required placeholder="Um projeto, uma ideia, algo que você faria por paixão…"></textarea>
+        <fieldset>
+          <legend>Até três previsões sobre trabalho, dinheiro ou rede</legend>
+          <input id="own-p1" maxlength="120" aria-label="Previsão 1" placeholder="Em 10 anos…">
+          <input id="own-p2" maxlength="120" aria-label="Previsão 2">
+          <input id="own-p3" maxlength="120" aria-label="Previsão 3">
+        </fieldset>
+        <label for="own-when">Abrir daqui a</label>
+        <select id="own-when">
+          <option value="1">1 ano</option>
+          <option value="5">5 anos</option>
+          <option value="10" selected>10 anos</option>
+          <option value="20">20 anos</option>
+          <option value="0">1 minuto (para testar)</option>
+        </select>
+        <button class="btn big" type="submit">Lacrar cápsula</button>
+        <p class="fine">Fica guardada só neste navegador. Limpar os dados do site apaga a cápsula.</p>
+      </form>
+      <div id="seal-view" hidden></div>
+    </div>
+  </div>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/pixel.js"></script>
+<script src="js/world.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+/* Rumo ao Domingo · modo leitura: legível, alto contraste, sem fonte pixelada */
+:root { --fundo: #fbf6ea; --tinta: #1d1710; --tinta2: #4a3d2c; --link: #1a4f9c; --foco: #ffbf00; color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root { --fundo: #15130f; --tinta: #f1ead9; --tinta2: #c9bfa8; --link: #8cb8ff; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+html { font-size: 112.5%; }
+body { margin: 0; background: var(--fundo); color: var(--tinta); font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main, .topo, .rodape { max-width: 46rem; margin: 0 auto; padding: 0 1.1rem; }
+.topo { padding-top: 1.5rem; }
+h1 { font-size: 1.8rem; line-height: 1.2; margin: .4rem 0; }
+h2 { font-size: 1.45rem; line-height: 1.25; margin: 2.4rem 0 .6rem; }
+h3 { font-size: 1.1rem; margin: 1.6rem 0 .4rem; }
+.sub, .tema, .onde, .assina { color: var(--tinta2); }
+.regiao { border-top: 6px solid var(--cor, #888); margin-top: 2.5rem; }
+.placa { font-style: italic; }
+a { color: var(--link); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, pre:focus-visible, main:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+.skip { position: absolute; left: .5rem; top: -4rem; background: var(--tinta); color: var(--fundo); padding: .6rem 1rem; z-index: 9; }
+.skip:focus { top: .5rem; }
+blockquote { margin: .5rem 0; padding: .6rem 1rem; border-left: 4px solid var(--tinta2); }
+pre { overflow-x: auto; padding: .8rem 1rem; background: rgba(127, 110, 80, .14); border: 1px solid rgba(127, 110, 80, .4); font: .9rem/1.45 ui-monospace, Menlo, Consolas, monospace; white-space: pre; }
+.quiz fieldset { border: 2px solid rgba(127, 110, 80, .5); padding: .6rem 1rem; }
+.quiz legend { font-weight: 700; padding: 0 .3rem; }
+.quiz label { display: block; padding: .35rem 0; cursor: pointer; }
+.quiz input { width: 1.1rem; height: 1.1rem; vertical-align: -.15rem; }
+.quiz button { margin-top: .7rem; font: inherit; padding: .5rem 1rem; border: 2px solid var(--tinta); background: transparent; color: var(--tinta); cursor: pointer; }
+.resultado { font-weight: 600; min-height: 1.6em; }
+.linha { padding-left: 1.2rem; }
+.prev li { margin-bottom: .4rem; }
+.rodape { padding-block: 2rem; color: var(--tinta2); font-size: .9rem; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

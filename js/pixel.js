@@ -126,30 +126,30 @@
 
   // g = chão, g2 = sombra, g3 = luz, p* = trilha
   const PAL = (px.PAL = {
-    web:    { g: '#6cb544', g2: '#4f9636', g3: '#8fd162', p: '#d6bf91', p2: '#b9a06f', p3: '#e9d8b0' },
-    git:    { g: '#3f8a3e', g2: '#2f6e33', g3: '#5aa552', p: '#a07b4c', p2: '#7f5f39', p3: '#bb965f' },
-    c:      { g: '#9a8a72', g2: '#7d6f5b', g3: '#b3a389', p: '#7c6d5b', p2: '#64574a', p3: '#938470' },
-    linux:  { g: '#e8f0f8', g2: '#c9d8e8', g3: '#ffffff', p: '#c5d4e4', p2: '#a9bdd3', p3: '#dce7f2' },
-    rust:   { g: '#dc9a56', g2: '#c27d40', g3: '#efb578', p: '#bd7440', p2: '#a05f31', p3: '#d18c55' },
-    python: { g: '#78c556', g2: '#62ad45', g3: '#93d873', p: '#e8dfc8', p2: '#cfc3a6', p3: '#f6f0e0' },
-    js:     { g: '#8ac442', g2: '#72a934', g3: '#a5d95f', p: '#d9b56b', p2: '#bf9b52', p3: '#ebcd8f' },
-    docker: { g: '#6aae57', g2: '#579448', g3: '#85c46e', p: '#cdad7c', p2: '#b08f61', p3: '#dfc497' },
-    flash:  { g: '#536b55', g2: '#425745', g3: '#678268', p: '#7d776a', p2: '#666155', p3: '#958e7f' },
-    sql:    { g: '#7ea75c', g2: '#688d4c', g3: '#96bd73', p: '#cbb68e', p2: '#ae9b74', p3: '#dfcda8' },
-    ia:     { g: '#3c6b78', g2: '#2f5764', g3: '#4f8594', p: '#8d97ab', p2: '#747f93', p3: '#a7b0c2' }
+    mosteiro: { g: '#6cb544', g2: '#4f9636', g3: '#8fd162', p: '#d6bf91', p2: '#b9a06f', p3: '#e9d8b0' },
+    longoagora: { g: '#3f8a3e', g2: '#2f6e33', g3: '#5aa552', p: '#a07b4c', p2: '#7f5f39', p3: '#bb965f' },
+    belgrado: { g: '#7f9a5c', g2: '#68824a', g3: '#99b273', p: '#a8a399', p2: '#8d887e', p3: '#c0bbb1' },
+    helsinki: { g: '#e8f0f8', g2: '#c9d8e8', g3: '#ffffff', p: '#c5d4e4', p2: '#a9bdd3', p3: '#dce7f2' },
+    berkeley: { g: '#c9b05e', g2: '#ad944a', g3: '#dcc77e', p: '#b59a72', p2: '#987e5a', p3: '#cbb38c' },
+    jardins: { g: '#78c556', g2: '#62ad45', g3: '#93d873', p: '#e8dfc8', p2: '#cfc3a6', p3: '#f6f0e0' },
+    mit: { g: '#8ac442', g2: '#72a934', g3: '#a5d95f', p: '#d9b56b', p2: '#bf9b52', p3: '#ebcd8f' },
+    vale: { g: '#6aae57', g2: '#579448', g3: '#85c46e', p: '#cdad7c', p2: '#b08f61', p3: '#dfc497' },
+    homebrew: { g: '#536b55', g2: '#425745', g3: '#678268', p: '#7d776a', p2: '#666155', p3: '#958e7f' },
+    academia: { g: '#7ea75c', g2: '#688d4c', g3: '#96bd73', p: '#cbb68e', p2: '#ae9b74', p3: '#dfcda8' },
+    santuario: { g: '#3c6b78', g2: '#2f5764', g3: '#4f8594', p: '#8d97ab', p2: '#747f93', p3: '#a7b0c2' }
   });
   const WAT = { a: '#3f86d6', b: '#3373c0', c: '#78b2f2', f: '#e4f4ff', d: '#2d64ab' };
   const ROCKW = {
     def:   { a: '#8a7f72', b: '#655c52', c: '#aa9e8f' },
-    linux: { a: '#7f8b99', b: '#5f6a78', c: '#a3aebb', top: '#eef4fb' },
-    rust:  { a: '#b66a3e', b: '#8c4c2b', c: '#d18656' },
-    ia:    { a: '#58697f', b: '#44536a', c: '#7889a1' }
+    helsinki: { a: '#7f8b99', b: '#5f6a78', c: '#a3aebb', top: '#eef4fb' },
+    berkeley: { a: '#a08060', b: '#7c624a', c: '#bea07c' },
+    santuario: { a: '#58697f', b: '#44536a', c: '#7889a1' }
   };
   const FLOWERS = ['#f48fb1', '#ffe066', '#ffffff', '#9ec9ff', '#ff9f68'];
   const PATHY = new Set([GT.PATH, GT.STONE, GT.BRIDGE, GT.DOCK, GT.FLOOR]);
 
   px.drawGround = function (B, tx, ty, g, bio, at, meta, atm) {
-    const ox = tx * T, oy = ty * T, P = PAL[bio] || PAL.web;
+    const ox = tx * T, oy = ty * T, P = PAL[bio] || PAL.mosteiro;
     switch (g) {
       case GT.BASE: base(B, ox, oy, bio, P); break;
       case GT.PATH: path(B, ox, oy, P, at); break;
@@ -176,13 +176,13 @@
   function base(B, ox, oy, bio, P) {
     const g = C(P.g), g2 = C(P.g2), g3 = C(P.g3), mid = C(px.mix(P.g, P.g2, 0.45)), alt = C(px.mix(P.g, P.g3, 0.3));
     const W = B.w;
-    const patchy = bio === 'linux' || bio === 'c' || bio === 'rust' || bio === 'flash' || bio === 'ia';
+    const patchy = bio === 'helsinki' || bio === 'berkeley' || bio === 'homebrew' || bio === 'santuario';
     for (let y = 0; y < T; y++) for (let x = 0; x < T; x++) {
       const X = ox + x, Y = oy + y, h = px.hash(X, Y, 11);
       let c = g;
-      if (bio === 'python') { if ((X >> 3) & 1) c = alt; }
+      if (bio === 'jardins') { if ((X >> 3) & 1) c = alt; }
       else if (patchy && px.noise(X * 0.08, Y * 0.08, 3) < 0.38) c = mid;
-      if (bio === 'rust') {
+      if (bio === 'berkeley') {
         const w = Math.sin(X * 0.42 + Y * 1.1 + px.noise(X * 0.05, Y * 0.05, 5) * 6);
         if (w > 0.95) c = g3; else if (w < -0.96) c = g2;
       }
@@ -190,18 +190,18 @@
       B.d[Y * W + X] = c;
     }
     const r = (k) => px.hash(ox, oy, k);
-    if (bio === 'linux') {
+    if (bio === 'helsinki') {
       for (let k = 0; k < 2; k++) if (r(20 + k) < 0.5) B.set(ox + ((r(30 + k) * 15) | 0), oy + ((r(40 + k) * 15) | 0), C('#ffffff'));
       return;
     }
-    if (bio === 'c' || bio === 'rust') {
+    if (bio === 'berkeley') {
       if (r(1) < 0.45) {
         const x = ox + 2 + ((r(2) * 11) | 0), y = oy + 2 + ((r(3) * 11) | 0);
         B.set(x, y, g3); B.set(x + 1, y, g3); B.set(x, y + 1, g2); B.set(x + 1, y + 1, g2);
       }
       return;
     }
-    if (bio === 'ia') {
+    if (bio === 'santuario') {
       if (r(4) < 0.2) B.set(ox + ((r(5) * 15) | 0), oy + ((r(6) * 15) | 0), C('#9ff6ff'));
       if (r(7) < 0.25) { const x = ox + 3 + ((r(8) * 10) | 0), y = oy + 4 + ((r(9) * 9) | 0); B.set(x, y, g2); B.set(x + 1, y - 1, g3); B.set(x + 2, y, g2); }
       return;
@@ -211,11 +211,10 @@
       const x = ox + 2 + ((r(2 + k) * 11) | 0), y = oy + 4 + ((r(6 + k) * 10) | 0);
       B.set(x, y, g2); B.set(x + 2, y, g2); B.set(x + 1, y - 1, g2); B.set(x + 1, y - 2, g3);
     }
-    const fl = bio === 'js' ? 0.75 : bio === 'web' || bio === 'docker' ? 0.18 : bio === 'python' ? 0.12 : bio === 'sql' ? 0.1 : 0;
+    const fl = bio === 'mit' ? 0.22 : bio === 'mosteiro' || bio === 'vale' ? 0.18 : bio === 'jardins' ? 0.12 : bio === 'academia' || bio === 'belgrado' ? 0.1 : 0;
     if (r(10) < fl) flower(B, ox + 3 + ((r(11) * 10) | 0), oy + 3 + ((r(12) * 10) | 0), r(13));
-    if (bio === 'js' && r(14) < 0.45) flower(B, ox + 3 + ((r(15) * 10) | 0), oy + 3 + ((r(16) * 10) | 0), r(17));
-    if (bio === 'git' && r(18) < 0.4) { const x = ox + 2 + ((r(19) * 12) | 0), y = oy + 2 + ((r(21) * 12) | 0); B.set(x, y, C('#b5762e')); B.set(x + 1, y, C('#8a5a22')); }
-    if (bio === 'flash' && r(18) < 0.25) { const x = ox + 3 + ((r(19) * 9) | 0), y = oy + 3 + ((r(21) * 9) | 0), m = C('#3a4a3c'); B.set(x, y, m); B.set(x + 1, y, m); B.set(x + 2, y + 1, m); }
+    if (bio === 'longoagora' && r(18) < 0.4) { const x = ox + 2 + ((r(19) * 12) | 0), y = oy + 2 + ((r(21) * 12) | 0); B.set(x, y, C('#b5762e')); B.set(x + 1, y, C('#8a5a22')); }
+    if (bio === 'homebrew' && r(18) < 0.25) { const x = ox + 3 + ((r(19) * 9) | 0), y = oy + 3 + ((r(21) * 9) | 0), m = C('#3a4a3c'); B.set(x, y, m); B.set(x + 1, y, m); B.set(x + 2, y + 1, m); }
   }
 
   function path(B, ox, oy, P, at) {
@@ -375,7 +374,7 @@
   }
 
   function wall(B, ox, oy, at, bio) {
-    const ruin = bio === 'sql';
+    const ruin = bio === 'academia';
     const a = C(ruin ? '#a9a08c' : '#b3ab9a'), m = C(ruin ? '#7d7563' : '#857d6d'), l = C(ruin ? '#c7bfaa' : '#d3ccbc'), d = C('#6a6355'), moss = C('#6d8f4a'), rim = C('#e6e0d2');
     const isW = (dx, dy) => { const n = at(dx, dy); return n === GT.WALL || n === -1; };
     const face = !isW(0, 1), top = !isW(0, -1);
@@ -431,10 +430,11 @@
 
   const TP = {
     def:    { a: '#3e8e3a', b: '#2c6c2e', c: '#62b24f', o: '#173a1d', t: '#6b4a2b' },
-    git:    { a: '#2f7d35', b: '#215f2a', c: '#4b9e44', o: '#10301a', t: '#5e3f25' },
-    js:     { a: '#5fa83a', b: '#47892d', c: '#86c95a', o: '#1f3d14', t: '#6b4a2b' },
+    longoagora: { a: '#2f7d35', b: '#215f2a', c: '#4b9e44', o: '#10301a', t: '#5e3f25' },
+    mit: { a: '#5fa83a', b: '#47892d', c: '#86c95a', o: '#1f3d14', t: '#6b4a2b' },
     sakura: { a: '#f2a7c3', b: '#d27fa3', c: '#ffd3e3', o: '#6a2d48', t: '#5e3f25' },
-    sql:    { a: '#5c8f3e', b: '#466f30', c: '#7aae55', o: '#1f3516', t: '#6b4a2b' }
+    academia: { a: '#7d9468', b: '#5e7250', c: '#a4b78c', o: '#25301f', t: '#6e5b46' }, // oliveiras
+    berkeley: { a: '#4f7a3a', b: '#3a5e2c', c: '#6e9a52', o: '#18280f', t: '#5e4630' }  // carvalhos
   };
   function clump(b, cx, cy, rx, ry, P, s) {
     const A = C(P.a), Bd = C(P.b), L = C(P.c);
@@ -448,10 +448,9 @@
   }
 
   def('tree', 1, 1, (b, v, bio) => {
-    const P = bio === 'python' ? (v % 2 ? TP.sakura : TP.def) : TP[bio] || TP.def, t = C(P.t);
+    const P = bio === 'jardins' ? (v % 2 ? TP.sakura : TP.def) : TP[bio] || TP.def, t = C(P.t);
     b.rect(7, 11, 2, 4, t); b.set(6, 14, t); b.set(9, 14, t);
     clump(b, 8, 7.2, 6.6, 6.3, P, v);
-    if (bio === 'js' && v % 2 === 0) { const f = C('#e8553a'); b.set(5, 6, f); b.set(10, 8, f); b.set(7, 10, f); }
     return P.o;
   }, { vars: 4, shadow: [8, 14, 6, 2.2] });
 
@@ -465,7 +464,7 @@
   }, { vars: 3, shadow: [16, 29, 12, 3] });
 
   def('pine', 1, 1, (b, v, bio) => {
-    const snow = bio === 'linux';
+    const snow = bio === 'helsinki';
     const A = C('#2f6e4a'), Bd = C('#1f5238'), L = C('#4a8f63'), S = C('#f4f8fc'), S2 = C('#cddbeb');
     b.rect(7, 13, 2, 2, C('#5a3d26'));
     [[1, 5, 1, 4], [4, 9, 2, 6], [7, 13, 3, 7]].forEach(([y0, y1, h0, h1]) => {
@@ -492,39 +491,29 @@
   }, { vars: 2, shadow: [8, 14, 5, 1.8] });
 
   def('bush', 1, 1, (b, v, bio) => {
-    const P = bio === 'flash' ? { a: '#4f5f4a', b: '#3a4737', c: '#687a62', o: '#1b2219' }
-      : bio === 'linux' ? { a: '#3f6e55', b: '#2c5240', c: '#5a8a70', o: '#152a20' }
+    const P = bio === 'homebrew' ? { a: '#4f5f4a', b: '#3a4737', c: '#687a62', o: '#1b2219' }
+      : bio === 'helsinki' ? { a: '#3f6e55', b: '#2c5240', c: '#5a8a70', o: '#152a20' }
         : { a: '#3f8f3a', b: '#2b6b2c', c: '#64b553', o: '#183319' };
     clump(b, 8, 9.5, 6.4, 5.2, P, v + 5);
-    if (v % 3 === 0 && bio !== 'flash') { const r = C('#d84a4a'); b.set(5, 8, r); b.set(10, 10, r); b.set(8, 7, r); }
+    if (v % 3 === 0 && bio !== 'homebrew') { const r = C('#d84a4a'); b.set(5, 8, r); b.set(10, 10, r); b.set(8, 7, r); }
     return P.o;
   }, { vars: 3, shadow: [8, 14, 6, 1.8] });
 
   const RP = {
-    def: { a: '#8f8a84', b: '#6a6560', c: '#b3aea7' }, c: { a: '#8a7f72', b: '#655c52', c: '#aa9e8f' },
-    linux: { a: '#7f8b99', b: '#5f6a78', c: '#a3aebb' }, rust: { a: '#b66a3e', b: '#8c4c2b', c: '#d18656' },
-    ia: { a: '#5f7088', b: '#495a72', c: '#8193ab' }
+    def: { a: '#8f8a84', b: '#6a6560', c: '#b3aea7' },
+    helsinki: { a: '#7f8b99', b: '#5f6a78', c: '#a3aebb' }, berkeley: { a: '#a08060', b: '#7c624a', c: '#bea07c' },
+    santuario: { a: '#5f7088', b: '#495a72', c: '#8193ab' }
   };
   def('rock', 1, 1, (b, v, bio) => {
     const R = RP[bio] || RP.def, A = C(R.a), Bd = C(R.b), L = C(R.c);
     const rx = v === 1 ? 5.2 : 6.4, ry = v === 1 ? 4.2 : 5.2;
     ell(8, 15 - ry - 0.5, rx, ry, (x, y, nx, ny) => { const l = -(nx * 0.7 + ny * 0.9); b.set(x, y, l > 0.45 ? L : l < -0.3 ? Bd : A); });
     b.set(8, 10, Bd); b.set(9, 11, Bd);
-    if (bio === 'linux') {
+    if (bio === 'helsinki') {
       for (let x = 0; x < 16; x++) for (let y = 0; y < 16; y++) if (b.get(x, y)) { b.set(x, y, C('#f4f8fc')); if (px.hash(x, y, v) > 0.5) b.set(x, y + 1, C('#dbe6f2')); break; }
     }
-    if (bio === 'c' && v === 2) { b.set(6, 11, C('#7ff3e8')); b.set(10, 12, C('#ffd86b')); b.set(9, 9, C('#7ff3e8')); }
     return px.dk(R.b, 0.45);
   }, { vars: 3, shadow: [8, 14.5, 6, 1.6] });
-
-  def('cactus', 1, 1, (b, v) => {
-    const A = C('#4f9a4a'), L = C('#7cc46a'), Bd = C('#2f6b33'), S = C('#eef6c8');
-    b.rect(6, 3, 4, 12, A); b.rect(7, 2, 2, 1, A); b.rect(6, 3, 1, 12, L); b.rect(9, 3, 1, 12, Bd);
-    if (v === 0) { b.rect(3, 7, 3, 2, A); b.rect(3, 4, 2, 3, A); b.set(3, 4, L); b.rect(10, 9, 3, 2, A); b.rect(11, 6, 2, 3, A); b.set(12, 6, Bd); }
-    else { b.rect(10, 6, 3, 2, A); b.rect(11, 3, 2, 3, A); }
-    b.set(7, 5, S); b.set(8, 8, S); b.set(7, 11, S); b.set(8, 13, S);
-    return '#173a1a';
-  }, { vars: 2, shadow: [8, 14.5, 4.5, 1.5] });
 
   def('palm', 1, 1, (b, v) => {
     const T1 = C('#9a6a3e'), T2 = C('#6e4a2a');
@@ -552,29 +541,6 @@
     b.rect(3, 4, 10, 2, D); b.rect(4, 4, 8, 1, L); b.rect(7, 2, 2, 2, S);
     return '#2c3236';
   }, { glow: [8, 7, 20, '255,214,120'], shadow: [8, 14.5, 5, 1.4] });
-
-  const CONT = ['#c8463a', '#2f74c0', '#e08a2c', '#3c9a5f', '#2a9c9c', '#8a4fb0'];
-  def('container', 1, 1, (b, v) => {
-    const base = CONT[v], A = C(base), Bd = C(px.dk(base, 0.28)), L = C(px.lt(base, 0.25)), K = C(px.dk(base, 0.5));
-    b.rect(1, 2, 14, 13, A);
-    for (let x = 3; x < 14; x += 2) b.rect(x, 5, 1, 9, Bd);
-    b.rect(1, 2, 14, 2, L); b.rect(1, 4, 14, 1, Bd); b.rect(1, 14, 14, 1, K); b.rect(1, 2, 1, 13, K); b.rect(14, 2, 1, 13, K);
-    return px.dk(base, 0.65);
-  }, { vars: 6 });
-
-  def('crate', 1, 1, (b) => {
-    const A = C('#b07a43'), Bd = C('#7d5228'), L = C('#cf9a5e');
-    b.rect(3, 5, 10, 9, A); b.rect(3, 5, 10, 1, L); b.rect(3, 13, 10, 1, Bd); b.rect(3, 5, 1, 9, Bd); b.rect(12, 5, 1, 9, Bd);
-    line(b, 4, 6, 11, 12, Bd); line(b, 11, 6, 4, 12, Bd);
-    return '#3a2410';
-  }, { shadow: [8, 14.5, 6, 1.4] });
-
-  def('barrel', 1, 1, (b) => {
-    const A = C('#9a6a3a'), Bd = C('#6e4622'), L = C('#b8834f'), M = C('#5a5f66');
-    b.rect(4, 4, 8, 10, A); b.rect(5, 3, 6, 1, L); b.rect(5, 14, 6, 1, Bd); b.rect(10, 4, 2, 10, Bd); b.rect(4, 4, 1, 10, L);
-    b.rect(4, 6, 8, 1, M); b.rect(4, 11, 8, 1, M);
-    return '#2e1c0c';
-  }, { shadow: [8, 14.5, 5, 1.4] });
 
   def('bollard', 1, 1, (b) => {
     b.rect(6, 7, 4, 7, C('#3a3a40')); b.rect(5, 6, 6, 2, C('#5a5a62')); b.rect(6, 8, 1, 6, C('#55555c'));
@@ -657,17 +623,6 @@
     return '#2b2622';
   });
 
-  def('fountain', 3, 3, (b) => {
-    const S = C('#bdb6a6'), SD = C('#8f8878'), SL = C('#dcd5c6'), W = C('#5aa0e6'), W2 = C('#3f86d6'), WL = C('#bfe3ff');
-    ell(24, 27, 22, 18, (x, y, nx, ny) => b.set(x, y, ny > 0.55 ? SD : ny < -0.7 ? SL : S));
-    ell(24, 25.5, 18, 14, (x, y, nx, ny) => b.set(x, y, ny < -0.55 ? W2 : px.hash(x, y, 3) > 0.92 ? WL : W));
-    b.rect(21, 13, 6, 14, S); b.rect(21, 13, 2, 14, SL); b.rect(25, 13, 2, 14, SD);
-    ell(24, 13, 8, 3.2, (x, y, nx, ny) => b.set(x, y, ny < 0 ? SL : S));
-    ell(24, 12.5, 6, 2, (x, y) => b.set(x, y, W));
-    b.rect(23, 5, 2, 7, WL);
-    return '#3a3530';
-  });
-
   /* ---------------- marcos próprios de Rumo ao Domingo ---------------- */
   // torre do relógio do Mosteiro: o relógio que, para Himanen, saiu do mosteiro para o mundo
   def('clocktower', 3, 5, (b) => {
@@ -735,42 +690,155 @@
     return '#1e1a12';
   }, { glow: [16, 18, 18, '255,210,120'], shadow: [16, 47, 15, 2] });
 
+  /* ---------------- lugares do livro ---------------- */
+  // Universidade de Helsinki: prédio neoclássico com pórtico, telhado com neve e janelas acesas
+  def('univ', 7, 4, (b) => {
+    const W = C('#e6d39a'), WS = C('#c9b57a'), WL = C('#f3e6bb'), CO = C('#f4f1e8'), CS = C('#cfc9b8'), PL = C('#9aa0a6'), PL2 = C('#7c8288');
+    const RF = C('#5f6b70'), SN = C('#f4f8fc'), SN2 = C('#d6e2ee'), GL = C('#2b3a55'), GL2 = C('#4c6a94'), LT = C('#ffd86b'), DR = C('#4a3424');
+    b.rect(2, 22, 108, 36, W); b.rect(2, 22, 108, 1, WL); b.rect(2, 22, 2, 36, WL); b.rect(108, 22, 2, 36, WS);
+    b.rect(2, 38, 108, 1, WS);
+    // telhado das alas, coberto de neve
+    for (let y = 13; y < 22; y++) { const ins = 21 - y; b.rect(2 + ins, y, 108 - ins * 2, 1, y < 17 ? SN : y < 19 ? SN2 : RF); }
+    // janelas das alas, duas fileiras; algumas acesas (gente estudando à noite)
+    for (const wy of [26, 42]) for (let wx = 7; wx < 106; wx += 9) {
+      if (wx > 32 && wx < 78) continue;
+      const lit = px.hash(wx, wy, 7) > 0.62;
+      b.rect(wx, wy, 5, 9, GL); b.rect(wx, wy, 5, 2, lit ? LT : GL2); if (lit) b.rect(wx, wy + 2, 5, 7, C('#e8b84a'));
+      b.rect(wx - 1, wy + 9, 7, 1, WL);
+    }
+    // pórtico central: frontão, entablamento e seis colunas
+    for (let y = 3; y < 17; y++) { const half = Math.round(((y - 3) / 13) * 22); b.rect(56 - half, y, half * 2, 1, y === 3 ? SN : CO); }
+    for (let y = 5; y < 16; y++) { const half = Math.max(0, Math.round(((y - 5) / 10) * 16)); for (let x = 56 - half; x < 56 + half; x++) if (y > 7) b.set(x, y, CS); }
+    b.rect(33, 16, 46, 2, SN); b.rect(33, 18, 46, 5, CO); b.rect(33, 22, 46, 1, CS);
+    b.rect(34, 23, 44, 33, WS);
+    for (let k = 0; k < 6; k++) { const x = 36 + k * 8; b.rect(x, 23, 4, 33, CO); b.rect(x + 3, 23, 1, 33, CS); b.rect(x - 1, 23, 6, 2, CO); b.rect(x - 1, 54, 6, 2, CS); }
+    b.rect(52, 40, 8, 16, DR); b.rect(53, 41, 6, 15, C('#5e4430')); b.set(57, 48, LT);
+    // escadaria e embasamento
+    b.rect(2, 56, 108, 2, PL); b.rect(30, 58, 52, 3, PL); b.rect(26, 61, 60, 3, PL2); b.rect(30, 58, 52, 1, C('#c3c8cc'));
+    return '#26221a';
+  }, { glow: [56, 48, 22, '255,214,130'], shadow: [56, 63, 52, 3] });
+
+  // Grande Cúpula do MIT: colunata neoclássica e cúpula cinzenta
+  def('dome', 6, 5, (b) => {
+    const L = C('#d8d2c2'), LS = C('#b4ad9b'), LL = C('#ece7da'), DM = C('#b9bdc0'), DM2 = C('#9a9fa4'), DM3 = C('#dfe3e6'), DK = C('#2e3138');
+    // cúpula e lanterna
+    ell(48, 30, 25, 22, (x, y, nx, ny) => { if (y > 30) return; const l = -(nx * 0.8 + ny * 0.4); b.set(x, y, l > 0.5 ? DM3 : l < -0.2 ? DM2 : DM); });
+    for (let k = -3; k <= 3; k++) line(b, 48 + k * 6, 30, 48 + k * 2, 10, DM2);
+    b.rect(44, 3, 8, 7, L); b.rect(44, 3, 8, 1, LL); b.rect(45, 5, 2, 4, DK); b.rect(49, 5, 2, 4, DK); b.rect(47, 0, 2, 3, DM2);
+    // tambor
+    b.rect(20, 28, 56, 10, L); b.rect(20, 28, 56, 1, LL); b.rect(20, 37, 56, 1, LS);
+    for (let x = 24; x < 74; x += 6) b.rect(x, 31, 3, 4, DK);
+    // corpo, entablamento e colunata
+    b.rect(2, 38, 92, 38, L); b.rect(2, 38, 2, 38, LL); b.rect(92, 38, 2, 38, LS);
+    b.rect(10, 38, 76, 7, LL); b.rect(10, 44, 76, 1, LS);
+    for (let x = 16; x < 80; x += 4) if (px.hash(x, 41, 3) > 0.35) b.rect(x, 41, 2, 1, DK); // inscrição no friso
+    b.rect(12, 45, 72, 29, C('#6d6a62'));
+    for (let k = 0; k < 10; k++) { const x = 13 + k * 7.2 | 0; b.rect(x, 45, 4, 29, LL); b.rect(x + 3, 45, 1, 29, LS); }
+    [[4, 48], [4, 60], [86, 48], [86, 60]].forEach(([x, y]) => { b.rect(x, y, 5, 8, DK); b.rect(x, y, 5, 1, C('#4c6a94')); });
+    b.rect(6, 74, 84, 2, LS); b.rect(10, 76, 76, 3, C('#a8a296')); b.rect(10, 76, 76, 1, LL);
+    return '#2a2722';
+  }, { shadow: [48, 79, 44, 3] });
+
+  // maquete do clube de ferromodelismo do MIT: locomotiva e vagão nos trilhos
+  def('train', 2, 1, (b) => {
+    const R = C('#8f9aa6'), TI = C('#6b4a2b'), K = C('#24262c'), KL = C('#4a4e58'), RD = C('#b8453a'), GR = C('#3f8f4f'), GRL = C('#62b36f'), Y = C('#ffd86b');
+    for (let x = 0; x < 32; x += 4) b.rect(x + 1, 12, 2, 3, TI);
+    b.rect(0, 12, 32, 1, R); b.rect(0, 14, 32, 1, R);
+    b.rect(2, 6, 9, 5, K); b.rect(2, 6, 9, 1, KL); b.rect(9, 3, 5, 8, RD); b.rect(10, 4, 3, 2, Y); b.rect(4, 3, 2, 3, K); b.rect(1, 9, 1, 2, KL);
+    [[4, 11], [8, 11], [12, 11]].forEach(([x, y]) => { b.rect(x - 1, y, 3, 2, KL); b.set(x, y, K); });
+    b.rect(17, 5, 13, 6, GR); b.rect(17, 5, 13, 1, GRL); b.rect(19, 7, 3, 2, C('#cfe8ff')); b.rect(24, 7, 3, 2, C('#cfe8ff'));
+    [[19, 11], [27, 11]].forEach(([x, y]) => { b.rect(x - 1, y, 3, 2, KL); b.set(x, y, K); });
+    b.rect(15, 9, 2, 1, KL);
+    return '#15161a';
+  }, { shadow: [16, 15, 15, 1.2] });
+
+  // escritório do Vale do Silício, anos 1990: concreto claro e faixas de vidro
+  def('office', 5, 3, (b, v) => {
+    const CN = C('#d9d6cf'), CS = C('#b3afa6'), CL = C('#efede8'), G1 = C(v ? '#a8865a' : '#5f9bbf'), G2 = C(v ? '#7f6440' : '#3f7aa0'), GL = C(v ? '#e7cf9f' : '#bfe3f5'), DK = C('#2b2f36');
+    b.rect(2, 10, 76, 36, CN); b.rect(2, 10, 76, 2, CL); b.rect(76, 10, 2, 36, CS);
+    for (const y of [15, 29]) {
+      b.rect(5, y, 70, 10, G2); b.rect(5, y, 70, 3, G1);
+      for (let x = 6; x < 74; x += 10) { b.rect(x + 2, y + 1, 2, 2, GL); b.rect(x, y, 1, 10, CS); }
+    }
+    b.rect(10, 4, 14, 6, CS); b.rect(10, 4, 14, 1, CL); b.rect(13, 6, 8, 2, DK); // casa de máquinas
+    b.rect(52, 6, 6, 4, CS);
+    b.rect(34, 34, 12, 12, DK); b.rect(35, 35, 10, 11, G2); b.rect(39, 35, 1, 11, DK);
+    b.rect(30, 32, 20, 2, CL);
+    b.rect(2, 45, 76, 2, CS);
+    return '#22252a';
+  }, { vars: 2, shadow: [40, 47, 38, 2.5] });
+
+  // estúdio da rádio: prédio de concreto com a luz vermelha de "no ar" e uma antena parabólica
+  def('studio', 4, 3, (b) => {
+    const CN = C('#9a9a94'), CS = C('#7b7b75'), CL = C('#b9b9b2'), GL = C('#2b3a55'), GL2 = C('#4c6a94'), RD = C('#ff4a3a'), DK = C('#22252a'), LT = C('#ffd86b');
+    b.rect(2, 14, 60, 32, CN); b.rect(2, 14, 60, 2, CL); b.rect(60, 14, 2, 32, CS);
+    for (let y = 18; y < 46; y += 7) b.rect(2, y, 58, 1, CS);
+    b.rect(6, 20, 26, 9, GL); b.rect(6, 20, 26, 2, GL2); b.rect(9, 23, 6, 5, LT); b.rect(20, 23, 3, 5, C('#e8b84a'));
+    b.rect(38, 20, 18, 9, GL); b.rect(38, 20, 18, 2, GL2);
+    b.rect(40, 33, 10, 13, DK); b.rect(41, 34, 8, 12, C('#3a3f48'));
+    b.rect(39, 30, 12, 3, C('#3a0f0c')); b.rect(40, 31, 10, 1, RD); // luz "no ar"
+    ell(16, 8, 9, 5, (x, y, nx, ny) => { if (ny < 0.3) b.set(x, y, ny < -0.4 ? CL : CN); });
+    line(b, 16, 9, 20, 4, CS); b.rect(15, 10, 3, 4, CS);
+    return '#1c1d20';
+  }, { glow: [45, 31, 18, '255,80,60'], shadow: [32, 46, 30, 2.5] });
+
+  // bloco de apartamentos de Belgrado: painéis de concreto, varandas e janelas
+  def('block', 3, 4, (b, v) => {
+    const CN = C(v ? '#c4bba8' : '#b9b4a8'), CS = C(v ? '#a29a88' : '#98938a'), CL = C(v ? '#dcd4c2' : '#d2cdc2'), GL = C('#2f3d52'), LT = C('#ffd86b'), BAL = C('#7d786f');
+    b.rect(2, 4, 44, 58, CN); b.rect(2, 4, 44, 2, CL); b.rect(44, 4, 2, 58, CS);
+    for (let y = 10; y < 58; y += 8) {
+      b.rect(2, y + 7, 44, 1, CS);
+      for (let x = 5; x < 42; x += 9) {
+        const lit = px.hash(x + v * 13, y, 11) > 0.66;
+        b.rect(x, y, 6, 5, lit ? LT : GL); if (!lit) b.rect(x, y, 6, 1, C('#4c6a94'));
+        if ((x / 9 | 0) % 2 === 0) b.rect(x - 1, y + 5, 8, 2, BAL);
+      }
+    }
+    b.rect(19, 54, 10, 8, C('#3a3f48')); b.rect(18, 52, 12, 2, CL);
+    b.rect(30, 1, 6, 3, CS); b.rect(8, 2, 4, 2, CS);
+    return '#25231f';
+  }, { vars: 2, shadow: [24, 62, 22, 2.5] });
+
+  // Campanile de Berkeley (Sather Tower): torre de granito com relógio e campanário
+  def('campanile', 2, 6, (b) => {
+    const G = C('#e3dfd3'), GS = C('#bdb8aa'), GL = C('#f4f1ea'), DK = C('#2a2c33'), SP = C('#9aa39a'), SP2 = C('#7a837b'), F = C('#f8f5ea'), FR = C('#3a3630'), BZ = C('#c9a15a');
+    for (let y = 2; y < 21; y++) { const half = Math.round(((y - 2) / 18) * 10); b.rect(16 - half, y, half * 2, 1, (y & 3) === 0 ? SP2 : SP); }
+    b.rect(15, 0, 2, 3, BZ);
+    b.rect(5, 20, 22, 2, GL); b.rect(6, 22, 20, 16, G); b.rect(6, 22, 1, 16, GL); b.rect(25, 22, 1, 16, GS);
+    [8, 14, 20].forEach((x) => { b.rect(x, 24, 4, 11, DK); b.rect(x + 1, 23, 2, 1, DK); });
+    b.rect(14, 30, 4, 4, BZ); // o sino
+    b.rect(5, 38, 22, 2, GL);
+    b.rect(7, 40, 18, 50, G); b.rect(7, 40, 2, 50, GL); b.rect(23, 40, 2, 50, GS);
+    ell(16, 46, 5, 5, (x, y, nx, ny) => b.set(x, y, nx * nx + ny * ny > 0.7 ? FR : F));
+    line(b, 16, 46, 16, 43, FR); line(b, 16, 46, 18, 47, FR);
+    for (let y = 56; y < 86; y += 6) { b.rect(11, y, 2, 3, DK); b.rect(19, y, 2, 3, DK); }
+    b.rect(4, 88, 24, 7, GS); b.rect(4, 88, 24, 1, GL); b.rect(13, 89, 6, 6, DK);
+    return '#26241f';
+  }, { shadow: [16, 95, 14, 2] });
+
+  // garagem do Homebrew, 1975: porta aberta, bancada e um computador de chaves e luzinhas
+  def('garage', 3, 3, (b) => {
+    const WD = C('#cdb58a'), WDS = C('#a8915f'), WDL = C('#e2cfa6'), RF = C('#6b4a3a'), RF2 = C('#4f3428'), RFL = C('#8a6450'), IN = C('#1d1712'), BEN = C('#7a5230');
+    const AL = C('#4f5a6b'), ALL = C('#7c889a'), RD = C('#ff4a3a'), Y = C('#ffd86b');
+    for (let y = 20; y < 46; y++) b.rect(3, y, 42, 1, (y & 3) === 0 ? WDS : WD);
+    b.rect(3, 20, 2, 26, WDL); b.rect(43, 20, 2, 26, WDS);
+    for (let y = 2; y < 21; y++) { const half = Math.round(((y - 2) / 18) * 23); b.rect(24 - half, y, half * 2, 1, (y % 4 === 0) ? RF2 : (y < 5 ? RFL : RF)); }
+    b.rect(1, 19, 46, 2, RF2);
+    b.rect(9, 25, 30, 21, IN); b.rect(9, 25, 30, 3, C('#8a7d68')); b.rect(9, 27, 30, 1, C('#5a503f'));
+    b.rect(12, 37, 24, 3, BEN); b.rect(13, 40, 2, 6, BEN); b.rect(33, 40, 2, 6, BEN);
+    b.rect(16, 31, 14, 6, AL); b.rect(16, 31, 14, 1, ALL);
+    for (let x = 17; x < 29; x += 2) b.set(x, 33, px.hash(x, 33, 5) > 0.5 ? RD : C('#5a1a16'));
+    for (let x = 17; x < 29; x += 2) b.rect(x, 35, 1, 1, C('#e9edf2'));
+    b.rect(30, 32, 3, 3, Y); // lâmpada de trabalho
+    b.rect(20, 10, 8, 5, C('#2b1f18')); b.rect(21, 11, 6, 3, C('#ffcf6e'));
+    return '#201710';
+  }, { glow: [24, 33, 22, '255,120,80'], shadow: [24, 46, 22, 2.5] });
+
   def('lamp', 1, 1, (b) => {
     const I = C('#2f3138'), IL = C('#5a5d66'), Y = C('#ffe08a'), Y2 = C('#fff6d6');
     b.rect(7, 5, 2, 9, I); b.rect(6, 13, 4, 2, I); b.rect(5, 1, 6, 4, I); b.rect(6, 2, 4, 2, Y); b.set(6, 2, Y2); b.rect(4, 1, 8, 1, IL); b.set(7, 6, IL);
     return '#14151a';
   }, { glow: [8, 3, 22, '255,214,130'], shadow: [8, 14.5, 4, 1.4] });
-
-  def('cabin', 3, 3, (b) => {
-    const L1 = C('#8a5a33'), L2 = C('#6b4426'), L3 = C('#a8744a'), SN = C('#f4f8fc'), SN2 = C('#cddbeb'), D = C('#4a2e18'), WIN = C('#7dffa8'), WIN2 = C('#1f5a3a');
-    for (let y = 22; y < 47; y++) b.rect(3, y, 42, 1, y % 4 === 0 ? L2 : y % 4 === 1 ? L3 : L1);
-    b.rect(20, 31, 9, 16, D); b.rect(21, 32, 7, 15, C('#5e3a1e')); b.set(26, 39, C('#e8c547'));
-    b.rect(6, 28, 11, 9, L2); b.rect(7, 29, 9, 7, WIN2); b.rect(8, 30, 6, 1, WIN); b.rect(8, 32, 4, 1, WIN); b.rect(8, 34, 5, 1, WIN);
-    b.rect(32, 28, 9, 8, L2); b.rect(33, 29, 7, 6, C('#ffd86b')); b.rect(36, 29, 1, 6, L2);
-    for (let y = 2; y < 25; y++) {
-      const ins = Math.max(0, 8 - y);
-      for (let x = 1 + ins; x < 47 - ins; x++) {
-        let c = y < 17 ? (px.hash(x, y, 3) > 0.88 ? SN2 : SN) : y < 21 ? SN2 : L2;
-        if (y >= 21 && x % 6 === 0) c = C('#dff1ff');
-        b.set(x, y, c);
-      }
-    }
-    b.rect(34, 0, 6, 7, C('#7f7f86')); b.rect(34, 0, 6, 2, SN);
-    return '#24170c';
-  }, { glow: [12, 32, 18, '125,255,168'] });
-
-  def('mausoleum', 3, 3, (b) => {
-    const S = C('#9aa0a6'), SD = C('#6f757b'), SL = C('#c3c8cc'), DK = C('#16161c'), M = C('#5f7a4f');
-    b.rect(4, 18, 40, 26, S);
-    for (let y = 18; y < 44; y += 5) b.rect(4, y, 40, 1, SD);
-    for (let y = 1; y < 18; y++) { const half = Math.round(((y - 1) / 16) * 22); for (let x = 24 - half; x < 24 + half; x++) b.set(x, y, y === 17 ? SD : x < 24 ? SL : S); }
-    b.rect(2, 16, 44, 3, SL); b.rect(2, 18, 44, 1, SD);
-    [6, 37].forEach((x) => { b.rect(x, 19, 5, 25, SL); b.rect(x + 3, 19, 2, 25, SD); });
-    b.rect(18, 26, 12, 18, DK); b.rect(19, 24, 10, 2, DK); b.rect(21, 23, 6, 1, DK);
-    b.rect(2, 44, 44, 3, SD); b.rect(4, 44, 40, 1, SL);
-    b.set(10, 42, M); b.set(11, 43, M); b.set(40, 41, M); b.set(5, 30, M);
-    return '#26282c';
-  });
 
   def('observatory', 4, 4, (b) => {
     const S = C('#8d97ab'), SD = C('#6a7488'), SL = C('#b3bccd'), DM = C('#c9d3e0'), DM2 = C('#97a5ba'), DM3 = C('#eef3f9'), DK = C('#121828'), BR = C('#c9a15a'), BR2 = C('#8f6f34');
@@ -790,40 +858,13 @@
     return '#1a2030';
   }, { glow: [33, 16, 26, '140,230,255'] });
 
-  def('forge', 2, 2, (b) => {
-    const S = C('#8c5a3c'), SD = C('#6b4129'), SL = C('#b07a52'), F1 = C('#fff0a0'), F2 = C('#ffb03a'), F3 = C('#d9481c'), M = C('#4f545b'), ML = C('#8a9098');
-    b.rect(2, 7, 28, 20, S);
-    for (let y = 7; y < 27; y += 5) b.rect(2, y, 28, 1, SD);
-    b.rect(2, 7, 28, 1, SL); b.rect(29, 7, 1, 20, SD);
-    b.rect(20, 1, 7, 7, SD); b.rect(20, 1, 7, 1, SL);
-    b.rect(8, 14, 12, 11, F3); b.rect(10, 16, 8, 9, F2); b.rect(12, 19, 4, 5, F1);
-    b.rect(3, 26, 12, 2, ML); b.rect(5, 28, 8, 2, M); b.rect(6, 30, 6, 1, M); b.rect(2, 26, 2, 1, ML);
-    return '#2a160c';
-  }, { glow: [14, 19, 28, '255,140,60'] });
-
-  def('pillar', 1, 1, (b) => {
-    const A = C('#c98a52'), Bd = C('#9e6538'), L = C('#e3ab74'), K = C('#7a4626');
+  def('pillar', 1, 1, (b, v, bio) => {
+    const gr = bio === 'berkeley' || bio === 'academia';
+    const A = C(gr ? '#d6d2c6' : '#c98a52'), Bd = C(gr ? '#a9a497' : '#9e6538'), L = C(gr ? '#f1eee6' : '#e3ab74'), K = C(gr ? '#bdb8ab' : '#7a4626');
     b.rect(4, 3, 8, 11, A); b.rect(3, 1, 10, 2, L); b.rect(3, 14, 10, 1, Bd); b.rect(11, 3, 1, 11, Bd); b.rect(4, 3, 1, 11, L);
     [[7, 5], [8, 5], [6, 6], [9, 6], [7, 7], [8, 7], [6, 8], [8, 8], [10, 8], [6, 9], [9, 9], [7, 10], [8, 10], [10, 10]].forEach(([x, y]) => b.set(x, y, K));
-    return '#3a1f0c';
+    return gr ? '#34302a' : '#3a1f0c';
   }, { shadow: [8, 14.5, 5, 1.4] });
-
-  def('mine', 2, 2, (b) => {
-    const D = C('#0f0b09'), W1 = C('#7a5230'), W2 = C('#5a3a20'), R = C('#8a8f96');
-    b.rect(7, 9, 18, 23, D); b.rect(9, 7, 14, 2, D);
-    b.rect(4, 6, 3, 26, W1); b.rect(25, 6, 3, 26, W1); b.rect(6, 6, 1, 26, W2); b.rect(25, 6, 1, 26, W2);
-    b.rect(3, 4, 26, 3, W2); b.rect(3, 4, 26, 1, W1);
-    b.rect(11, 26, 1, 6, R); b.rect(20, 26, 1, 6, R); b.rect(10, 28, 12, 1, W2); b.rect(10, 31, 12, 1, W2);
-    b.rect(27, 10, 2, 3, C('#ffd86b'));
-    return '#1a0f08';
-  }, { glow: [28, 11, 18, '255,200,110'] });
-
-  def('cart', 1, 1, (b) => {
-    const M = C('#6c747c'), ML = C('#9aa2aa'), K = C('#2a2a2e');
-    b.rect(3, 6, 10, 6, M); b.rect(3, 6, 10, 1, ML); b.rect(4, 4, 8, 2, C('#5a5048')); b.set(6, 4, C('#ffd86b')); b.set(9, 5, C('#7ff3e8'));
-    b.rect(4, 12, 2, 2, K); b.rect(10, 12, 2, 2, K);
-    return '#1a1a1e';
-  }, { shadow: [8, 14.5, 6, 1.4] });
 
   def('stone', 1, 1, (b, v) => {
     const A = C('#6f7f95'), Bd = C('#55637a'), L = C('#93a3b8'), R = C('#8ff6ff');

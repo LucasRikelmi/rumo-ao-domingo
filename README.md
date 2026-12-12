@@ -2,7 +2,7 @@
 
 Jogo de aventura em pixel art, visto de cima, sobre o livro **A ética dos hackers e o espírito da era da informação**, de Pekka Himanen (Rio de Janeiro: Campus, 2001), com prólogo de Linus Torvalds e posfácio de Manuel Castells.
 
-Você começa no **Mosteiro da Sexta-feira**, que representa a ética protestante do trabalho descrita por Max Weber. Atravessa regiões que representam os valores da ética hacker e chega ao **Santuário do Domingo**. Em cada região, um guardião faz uma pergunta sobre o capítulo. Quem acerta recebe a chave de uma cápsula com:
+Você começa no **Mosteiro da Sexta-feira**, que representa a ética protestante do trabalho descrita por Max Weber. Atravessa lugares citados no livro (a Universidade de Helsinque, o MIT, o Vale do Silício, a Academia de Platão, a Rádio B92 de Belgrado, Berkeley, a garagem do Homebrew), cada um ligado a um valor da ética hacker, e chega ao **Santuário do Domingo**. Em cada região, um guardião faz uma pergunta sobre o capítulo. Quem acerta recebe a chave de uma cápsula com:
 
 - um resumo parafraseado do capítulo;
 - uma carta fictícia escrita na época;
@@ -21,18 +21,20 @@ Material complementar da AED 3 de Sistemas Operacionais I (PUC Goiás, 2026).
 
 ## Regiões
 
+Cada região é um lugar citado no livro, conferido em fonte pública. Só o começo, o fim e o capítulo 2 continuam como alegoria, porque são a imagem central do livro (a semana que vai da sexta-feira ao domingo) ou porque o capítulo não tem um lugar.
+
 | Região | Parte do livro | Valor ou tema | Cápsula selada em |
 |---|---|---|---|
 | Mosteiro da Sexta-feira (início) | Caps. 1 e 2 | A ética protestante (Weber) | 1905 |
-| Minas da Sobrevivência | Prólogo, de Torvalds | A Lei de Linus | 1991 |
-| Pradaria da Paixão | Cap. 1 | Paixão | 1961 |
+| Universidade de Helsinque | Prólogo, de Torvalds | A Lei de Linus | 1991 |
+| Campus do MIT | Cap. 1 | Paixão | 1961 |
 | Jardins do Tempo Livre | Cap. 2 | Liberdade | 1748 |
-| Porto da Dádiva | Cap. 3 | Valor social | 1998 |
-| Biblioteca da Academia | Cap. 4 | Abertura | 1985 |
-| Serra da Rádio Livre | Cap. 5 | Atividade (a "nética") | 1999 |
+| Vale do Silício | Cap. 3 | Valor social | 1998 |
+| Academia de Platão | Cap. 4 | Abertura | 1985 |
+| Rádio B92 de Belgrado | Cap. 5 | Atividade (a "nética") | 1999 |
 | Bosque do Longo Agora | Cap. 6 | Cuidado | 1996 |
-| Forja da Rede | Posfácio, de Castells | Informacionalismo | 1996 |
-| Necrópole dos Mainframes | Apêndice | Breve história do hackerismo | 1975 |
+| Campus de Berkeley | Posfácio, de Castells | Informacionalismo | 1996 |
+| Garagem do Homebrew | Apêndice | Breve história do hackerismo | 1975 |
 | Santuário do Domingo (final) | Cap. 7 | Criatividade | 2001 |
 
 O Santuário só entrega a última pergunta depois que as outras dez cápsulas forem abertas. Lá fica o **Altar do Sétimo Dia**, que só acende depois disso. Nele o jogador lacra a própria contribuição e pode publicá-la no mural.
@@ -58,7 +60,8 @@ O motor é o mesmo de Cápsulas de Ascíria. A identidade foi refeita para remet
 - **A luz da semana.** O mundo começa cinza e frio, na sexta-feira, e esquenta até o dourado do domingo conforme as cápsulas são abertas. O HUD mostra o dia (Sexta-feira, Sábado, Domingo) e onze marcas de progresso.
 - **Interface de terminal.** Caixas em verde fósforo com linhas de varredura, diálogo como janela de terminal com prompt e cursor piscando, título com cursor `_`.
 - **Cápsula como impressão de computador.** O conteúdo da cápsula aparece em formulário contínuo de impressora matricial, com furos de tração, faixas verdes e picote. O ano vira carimbo de borracha.
-- **Marcos no mapa.** Torre do relógio no Mosteiro (o tempo vigiado), um PDP-1 na Pradaria da Paixão (o computador do MIT onde nasceu *Spacewar!*, em 1962), antena na Serra da Rádio Livre e um relógio de pedra no Bosque do Longo Agora (o relógio de 10.000 anos da Long Now Foundation).
+- **Cada lugar com o seu cenário.** Helsinque com neve, a praça e o prédio da universidade. No MIT, o PDP-1, a maquete de trem do clube de ferromodelismo (onde "hack" virou elogio) e a Grande Cúpula. No Vale do Silício, escritórios dos anos 1990 na beira da baía. Na Academia de Platão, colunas e oliveiras. Em Belgrado, o estúdio da rádio com a antena, entre blocos de apartamentos. Em Berkeley, o Campanile e colinas douradas. No Homebrew, a garagem de 1975 cercada de lápides de máquinas. O Mosteiro tem uma torre do relógio, e o Bosque, o relógio do Longo Agora.
+- **Mapa da rede.** O mapa (tecla M) é desenhado como o primeiro diagrama da ARPANET, de 1969: cada lugar é um nó, cada trilha é um enlace. Os nós ainda não visitados ficam na névoa, com o enlace tracejado. Para leitor de tela, a mesma rede vai em lista de texto.
 - **Herói de capuz** e trilha sonora própria.
 
 ## Acessibilidade
@@ -83,7 +86,8 @@ Controles: setas ou WASD para andar, Shift para correr, E ou Espaço para intera
 1. **Nada de transcrição do livro.** O livro tem direitos autorais. Os resumos são paráfrases com indicação do capítulo, e citações literais do livro não entram.
 2. **Pessoas reais não recebem fala inventada.** Guardiões, NPCs, cartas e autores das cartas são fictícios. Pessoas reais só aparecem em fatos, com fonte, ou em citação curta e atribuída de texto público (Franklin 1748, Manifesto GNU, anúncio do Linux, RFC 1855, Jargon File, carta de Gates de 1976).
 3. **Nomes e datas conferidos fora da transcrição.** A transcrição automática do audiolivro errou vários nomes ("Riminen", "Kestels", "Torvots", "VintonSurf", "Rothschild" no lugar de Hochschild). Cada região lista em `fontes` onde conferir.
-4. **O apêndice é paródia.** Ele reconta a história em tom bíblico. Os fatos da Necrópole vêm de fontes, não do apêndice.
+4. **O apêndice é paródia.** Ele reconta a história em tom bíblico. Os fatos da Garagem do Homebrew vêm de fontes, não do apêndice.
+5. **Lugares reais, com fonte.** Cada placa que cita um lugar, uma data ou uma pessoa real tem a fonte listada na cápsula da região.
 
 ## Estrutura
 
@@ -111,12 +115,12 @@ assets/fonts/     Press Start 2P e VT323 (SIL OFL, licenças incluídas)
 
 O motor foi derivado de **Cápsulas de Ascíria**, jogo do mesmo autor. As mudanças no motor foram:
 
-- campo `bioma` por região: o visual (paleta, marcos, decoração, música) ficou separado do conteúdo (`id`), e o motor reaproveita os 11 biomas originais;
+- campo `bioma` por região: o visual (paleta, marcos, decoração, música, partículas) ficou separado do conteúdo (`id`). Os biomas têm nome de lugar (`helsinki`, `mit`, `vale`, `academia`, `belgrado`, `berkeley`, `homebrew`...) e cenários próprios;
 - região final com `requerTodas`: o guardião só pergunta depois das outras cápsulas;
 - cápsula com as seções "O que o livro diz" e "Fontes para conferir";
 - textos fixos (altar, fim, reset) passaram para `data.js`;
 - altar travado até o fim do jogo e ligado ao mural;
-- filtro de cor por progresso (a luz da semana), interface e cápsula redesenhadas e quatro marcos novos (ver Identidade visual);
+- filtro de cor por progresso (a luz da semana), interface e cápsula redesenhadas, prédios novos para cada lugar e mapa em forma de rede (ver Identidade visual);
 - chave própria no `localStorage` (`rumo-ao-domingo-v1`), porque no GitHub Pages todos os projetos do mesmo usuário dividem a origem e o save colidiria com o de outro jogo.
 
 ## Limitações conhecidas

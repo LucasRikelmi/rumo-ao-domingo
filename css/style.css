@@ -339,3 +339,16 @@ a.btn { text-decoration: none; }
   .cap-head { padding: 16px 56px 14px 6px; }
   .cap-body { padding: 16px 4px; }
 }
+
+/* ---- mapa da rede (estilo diagrama da ARPANET) ---- */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.map-wrap { background: #07100a; }
+.map-lbl { font-family: 'Press Start 2P', monospace; font-size: clamp(8px, 1.1vw, 11px); line-height: 1.3; color: #c8f7b4; text-shadow: 0 0 6px rgba(125,255,154,.45), 0 2px 0 #000, 2px 0 0 #000, -2px 0 0 #000, 0 -2px 0 #000; }
+.map-lbl.unk { color: #4f7a50; }
+.lg.node { border-radius: 50%; background: #07100a; border-color: #7dff9a; }
+.lg.open { border-radius: 50%; background: #ffb347; border-color: #ffe0a8; }
+.lg.closed { background: #6ff0e4; }
+.map-note { margin: 6px 0 0; font-size: 18px; opacity: .8; }
+.map-lbl { max-width: 14em; }
+.map-you { background: #ffffff; border-color: #ff4a3a; }
+.lg.you { background: #ffffff; border-color: #ff4a3a; }

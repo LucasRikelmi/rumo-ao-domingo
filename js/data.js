@@ -70,7 +70,7 @@
     regioes: [
       /* ============================================================ MOSTEIRO (início) */
       {
-        id: 'mosteiro', bioma: 'web', nome: 'Mosteiro da Sexta-feira', tech: 'A ética protestante', ano: 1905, lacre: '1905, com a segunda parte do ensaio de Weber',
+        id: 'mosteiro', bioma: 'mosteiro', nome: 'Mosteiro da Sexta-feira', tech: 'A ética protestante', ano: 1905, lacre: '1905, com a segunda parte do ensaio de Weber',
         centro: [72, 54], peso: 2, cor: '#e0a83a',
         portal: [0, 3], posCapsula: [0, 4], posGuardiao: [2, 3], posPlaca: [-3, 3],
         placa: 'Mosteiro da Sexta-feira. Aqui o trabalho é dever, o tempo é medido e o domingo nunca chega. As trilhas para fora levam aos sete valores da ética hacker.',
@@ -157,15 +157,15 @@
 
       /* ============================================================ PRÓLOGO · Lei de Linus */
       {
-        id: 'prologo', bioma: 'c', nome: 'Minas da Sobrevivência', tech: 'Prólogo · A Lei de Linus', ano: 1991, lacre: '25 de agosto de 1991, na Usenet',
+        id: 'prologo', bioma: 'helsinki', nome: 'Universidade de Helsinque', tech: 'Prólogo · A Lei de Linus', ano: 1991, lacre: '25 de agosto de 1991, na Usenet',
         centro: [66, 16], peso: 0, cor: '#a8977e',
         posCapsula: [0, 0], posGuardiao: [2, 0], posPlaca: [-3, 2],
-        placa: 'Minas da Sobrevivência. Aqui se cava para viver. Mas quem sobe a trilha descobre que há outros motivos para trabalhar.',
+        placa: 'Universidade de Helsinque, Finlândia. Em 1991, um estudante de computação daqui começou o Linux no computador de casa, só por diversão. É ele quem escreve o prólogo do livro.',
         guardiao: {
-          nome: 'Mestra Picareta',
-          visual: { pele: PELE.c, cabelo: '#8a8a8a', penteado: 'coque', chapeu: 'mineiro', corChapeu: '#e6b422', roupa: '#7a5230', calca: '#4a3a2a', item: 'picareta' },
+          nome: 'Monitora Aurora',
+          visual: { pele: PELE.a, cabelo: '#e8d49a', penteado: 'longo', chapeu: 'boina', corChapeu: '#2a5aa0', roupa: '#2a5aa0', calca: '#20262e', cachecol: '#f4f8fc', item: 'disquete' },
           ola: [
-            'Ei, Aprendiz! Aqui embaixo a gente cava para sobreviver. É o primeiro motivo de qualquer ser vivo.',
+            'Bem-vindo a Helsinque, Aprendiz. No inverno escurece cedo, e muita gente aqui passa a noite diante de uma tela. Nem sempre por obrigação.',
             'O prólogo do livro foi escrito pelo criador do Linux. Ele propõe uma lei sobre o que move as pessoas, e diz que os hackers já passaram da primeira fase.',
             'Diga lá:'
           ],
@@ -175,7 +175,7 @@
             dica: 'Começa no que todo ser vivo precisa e termina no que dá sentido à vida.'
           },
           acerto: 'Exato. Primeiro sobreviver, depois os laços sociais, e por fim a diversão, no sentido de algo que apaixona. Tome a chave.',
-          comChave: ['A cápsula está entre as duas entradas da mina.'],
+          comChave: ['A cápsula está na praça, em frente ao prédio da universidade.'],
           depois: ['Repare: dinheiro compra sobrevivência, mas não compra amigos nem paixão. É o que o prólogo diz, com outras palavras.']
         },
         livro: {
@@ -224,17 +224,17 @@
           'O anúncio do Linux foi feito num grupo de discussão sobre o Minix, o sistema que Torvalds usava e queria melhorar.'
         ],
         extras: [
-          { tipo: 'placa', pos: [5, 2], titulo: 'Poço da Sobrevivência', texto: 'Primeiro andar da Lei de Linus. Necessário, mas ninguém quer morar aqui para sempre.' },
-          { tipo: 'placa', pos: [-3, -3], titulo: 'Saída para a Superfície', texto: 'Lá em cima: vida social e diversão. A trilha é longa, mas tem vista.' }
+          { tipo: 'placa', pos: [5, 2], titulo: 'Os três degraus', texto: 'Sobreviver, conviver, se divertir. O primeiro degrau da Lei de Linus é necessário, mas ninguém quer morar só nele.' },
+          { tipo: 'placa', pos: [-3, -3], titulo: 'Mural de avisos', texto: 'Recorte de 25 de agosto de 1991, num grupo de discussão sobre o Minix: um estudante daqui anuncia um sistema operacional livre, "só um hobby".' }
         ]
       },
 
       /* ============================================================ PAIXÃO · cap. 1 */
       {
-        id: 'paixao', bioma: 'js', nome: 'Pradaria da Paixão', tech: 'Cap. 1 · Paixão', ano: 1961, lacre: 'fim de 1961, no MIT',
+        id: 'paixao', bioma: 'mit', nome: 'Campus do MIT', tech: 'Cap. 1 · Paixão', ano: 1961, lacre: 'fim de 1961, no MIT',
         centro: [86, 86], peso: 0, cor: '#e8c547',
         posCapsula: [0, 0], posGuardiao: [2, 0], posPlaca: [-3, 2],
-        placa: 'Pradaria da Paixão. Aqui se trabalha em círculo, sem pressa de chegar: o caminho em si já é divertido.',
+        placa: 'MIT, Instituto de Tecnologia de Massachusetts. Segundo o livro, foi aqui que, no começo dos anos 1960, um grupo de programadores apaixonados passou a se chamar de hackers.',
         guardiao: {
           nome: 'Malabarista Hack',
           visual: { pele: PELE.b, cabelo: '#5a3a22', penteado: 'curto', chapeu: 'bobo', corChapeu: '#7a4fa0', corChapeu2: '#e8c547', roupa: '#7a4fa0', calca: '#3d2a5a', item: 'bolas' },
@@ -249,7 +249,7 @@
             dica: 'Pense no Torvalds dizendo que o computador, por si só, já é uma diversão.'
           },
           acerto: 'Isso! Paixão é o primeiro dos sete valores. Tome a chave.',
-          comChave: ['A cápsula está no centro do círculo. Rodeie à vontade.'],
+          comChave: ['A cápsula está no meio do circuito do trenzinho. Rodeie à vontade.'],
           depois: ['Paixão sozinha não basta. O próximo valor é a liberdade de organizar o próprio tempo. Os Jardins ficam a oeste.']
         },
         livro: {
@@ -297,13 +297,13 @@
           'O Jargon File também define "cracker": quem quebra a segurança de sistemas. Os hackers insistem na diferença.'
         ],
         extras: [
-          { tipo: 'placa', pos: [6, 5], titulo: 'Círculo Sem Fim', texto: 'Quem trabalha por paixão não conta voltas. Esta trilha não tem chegada, e tudo bem.' }
+          { tipo: 'placa', pos: [6, 5], titulo: 'Maquete do clube de ferromodelismo', texto: 'Nos anos 1950, no Tech Model Railroad Club do MIT, "hack" virou elogio: uma solução engenhosa, feita pelo prazer de fazer. O trem dá voltas sem chegar a lugar nenhum, e tudo bem.' }
         ]
       },
 
       /* ============================================================ LIBERDADE · cap. 2 */
       {
-        id: 'liberdade', bioma: 'python', nome: 'Jardins do Tempo Livre', tech: 'Cap. 2 · Liberdade', ano: 1748, lacre: '21 de julho de 1748, na Filadélfia',
+        id: 'liberdade', bioma: 'jardins', nome: 'Jardins do Tempo Livre', tech: 'Cap. 2 · Liberdade', ano: 1748, lacre: '21 de julho de 1748, na Filadélfia',
         centro: [22, 88], peso: 0, cor: '#7cc95a',
         posCapsula: [0, 0], posGuardiao: [2, 0], posPlaca: [-3, 2],
         placa: 'Jardins do Tempo Livre. Aqui ninguém bate ponto. Cada um planta na hora em que a ideia brota.',
@@ -376,15 +376,15 @@
 
       /* ============================================================ DÁDIVA · cap. 3 */
       {
-        id: 'dadiva', bioma: 'docker', nome: 'Porto da Dádiva', tech: 'Cap. 3 · Valor social', ano: 1998, lacre: 'abril de 1998',
+        id: 'dadiva', bioma: 'vale', nome: 'Vale do Silício', tech: 'Cap. 3 · Valor social', ano: 1998, lacre: 'abril de 1998',
         centro: [116, 80], peso: 4, cor: '#3d8fd6',
         posCapsula: [10, 13], posGuardiao: [1, 2], posPlaca: [-3, 1],
-        placa: 'Porto da Dádiva. Os navios daqui saem carregados e voltam vazios. O pagamento é o reconhecimento de quem recebe.',
+        placa: 'Vale do Silício, Califórnia. O livro usa empresas daqui, como a Netscape, como exemplo da cultura da velocidade. Mesmo assim, em 31 de março de 1998, a Netscape abriu o código do seu navegador.',
         guardiao: {
-          nome: 'Capitã Dádiva',
-          visual: { pele: PELE.d, cabelo: '#1b1b1b', penteado: 'coque', chapeu: 'capitao', corChapeu: '#f2f2f2', roupa: '#24477a', calca: '#1d2f4f' },
+          nome: 'Engenheira Dádiva',
+          visual: { pele: PELE.d, cabelo: '#1b1b1b', penteado: 'coque', chapeu: 'bone', corChapeu: '#24477a', roupa: '#24477a', calca: '#1d2f4f', item: 'disquete' },
           ola: [
-            'Ahoy, Aprendiz! Neste porto a moeda é estranha: quem dá mais é quem fica mais rico em prestígio.',
+            'Olá, Aprendiz! Aqui no Vale todo mundo fala de dinheiro. Mas repare em quem ganha prestígio entre os programadores: quem dá mais.',
             'O livro passa do trabalho para o dinheiro. Para muitos hackers, dinheiro não é um fim em si. O que vale é criar algo útil e ser reconhecido pelos colegas.',
             'A pergunta é:'
           ],
@@ -394,8 +394,8 @@
             dica: 'Raymond falou numa cultura em que o prestígio vem de dar.'
           },
           acerto: 'Exato. E repare: o reconhecimento tem de vir da paixão, não substituí-la. Tome a chave.',
-          comChave: ['A cápsula está no fim do píer, perto das amarras.'],
-          depois: ['Para dar, é preciso abrir. O próximo valor é a abertura, lá na Biblioteca da Academia.']
+          comChave: ['A cápsula está no fim do píer, na beira da baía.'],
+          depois: ['Para dar, é preciso abrir. O próximo valor é a abertura, lá na Academia de Platão.']
         },
         livro: {
           onde: 'Capítulo 3, "O motivo é dinheiro?", Parte 2, "A ética do dinheiro"',
@@ -424,7 +424,7 @@
           ],
           artefato: {
             titulo: 'arquivo de créditos no formato do CREDITS do Linux (entrada fictícia)', lang: 'credits',
-            codigo: 'N: Rafa Mantenedor\nE: rafa@exemplo.invalid\nD: Corrigiu o travamento ao salvar arquivos grandes\nD: Traduziu as mensagens de erro para o português\nS: Porto da Dádiva'
+            codigo: 'N: Rafa Mantenedor\nE: rafa@exemplo.invalid\nD: Corrigiu o travamento ao salvar arquivos grandes\nD: Traduziu as mensagens de erro para o português\nS: Califórnia'
           },
           previsoes: [
             ['Empresas nunca vão confiar em programa de voluntário.', 'errou', 'Software livre e de código aberto está na base da maior parte dos sistemas comerciais de hoje.'],
@@ -437,7 +437,8 @@
           ['Homesteading the Noosphere (verbete)', 'https://en.wikipedia.org/wiki/Homesteading_the_Noosphere'],
           ['Arquivo CREDITS do Linux (GitHub)', 'https://github.com/torvalds/linux/blob/master/CREDITS'],
           ['Copyleft (verbete)', 'https://pt.wikipedia.org/wiki/Copyleft'],
-          ['GitHub: 100 milhões de desenvolvedores (blog oficial)', 'https://github.blog/news-insights/company-news/100-million-developers-and-counting/']
+          ['GitHub: 100 milhões de desenvolvedores (blog oficial)', 'https://github.blog/news-insights/company-news/100-million-developers-and-counting/'],
+          ['Mozilla faz 20 anos: a abertura do código em 31/03/1998 (blog da Mozilla)', 'https://blog.mozilla.org/blog/2018/03/31/mozilla-turns-twenty/']
         ],
         fragmentos: [
           'Segundo o livro, Stallman tirou a palavra "copyleft" de um envelope que recebeu, com a brincadeira "Copyleft: all rights reversed".',
@@ -450,10 +451,10 @@
 
       /* ============================================================ ACADEMIA · cap. 4 */
       {
-        id: 'academia', bioma: 'sql', nome: 'Biblioteca da Academia', tech: 'Cap. 4 · Abertura', ano: 1985, lacre: 'março de 1985',
+        id: 'academia', bioma: 'academia', nome: 'Academia de Platão', tech: 'Cap. 4 · Abertura', ano: 1985, lacre: 'março de 1985',
         centro: [40, 44], peso: -1, cor: '#c9a46a',
         posCapsula: [0, 0], posGuardiao: [2, 0], posPlaca: [-2, 3],
-        placa: 'Biblioteca da Academia. Os livros não têm cadeado: qualquer um pode ler, testar, corrigir e devolver melhor.',
+        placa: 'Academia de Platão, Atenas. A escola nasceu por volta de 387 a.C. num bosque de oliveiras fora dos muros da cidade. Aqui o saber se testa em diálogo, e os livros não têm cadeado.',
         guardiao: {
           nome: 'Bibliotecária Sinúsia',
           visual: { pele: PELE.a, cabelo: '#7a3e22', penteado: 'coque', oculos: true, roupa: '#8a2f3c', calca: '#3b2a30', manto: true, item: 'livro' },
@@ -469,7 +470,7 @@
           },
           acerto: 'Isso. Na Academia, a autoridade vem do que se realiza e qualquer um pode criticar. No mosteiro, a regra vem de cima. Tome a chave.',
           comChave: ['A cápsula está no meio das estantes.'],
-          depois: ['Abrir o código é um começo. Abrir a sociedade é o passo seguinte: a ética da rede, na Serra da Rádio Livre.']
+          depois: ['Abrir o código é um começo. Abrir a sociedade é o passo seguinte: a ética da rede, que você vê em Belgrado.']
         },
         livro: {
           onde: 'Capítulo 4, "A Academia e o Mosteiro"',
@@ -523,10 +524,10 @@
 
       /* ============================================================ EXPRESSÃO · cap. 5 */
       {
-        id: 'expressao', bioma: 'linux', nome: 'Serra da Rádio Livre', tech: 'Cap. 5 · Atividade', ano: 1999, lacre: '24 de março de 1999',
+        id: 'expressao', bioma: 'belgrado', nome: 'Rádio B92 de Belgrado', tech: 'Cap. 5 · Atividade', ano: 1999, lacre: '24 de março de 1999',
         centro: [22, 16], peso: 0, cor: '#9fc5e8',
         posCapsula: [0, 0], posGuardiao: [2, 0], posPlaca: [-3, 2],
-        placa: 'Serra da Rádio Livre. A antena daqui é pequena, mas o sinal sai pela rede e ninguém consegue calar.',
+        placa: 'Belgrado, março de 1999. O governo calou o transmissor da Rádio B92, mas o programa seguiu pela internet, com ajuda do provedor holandês XS4ALL.',
         guardiao: {
           nome: 'Operador Sinal',
           visual: { pele: PELE.a, cabelo: '#d9d9d9', barba: '#ececec', penteado: 'longo', chapeu: 'capuz', corChapeu: '#4a5568', roupa: '#4a5568', manto: true, item: 'lanterna' },
@@ -541,7 +542,7 @@
             dica: 'Março de 1999: o governo calou o transmissor, mas não o sinal pela rede.'
           },
           acerto: 'Isso. Com ajuda do provedor holandês XS4ALL, a B92 seguiu no ar pela internet. Tome a chave.',
-          comChave: ['A cápsula está ao lado da cabana do transmissor.'],
+          comChave: ['A cápsula está na praça, em frente ao estúdio da rádio.'],
           depois: ['Liberdade de expressão sem privacidade é frágil. Repare como os hackers defenderam a criptografia, no fragmento aqui perto.']
         },
         livro: {
@@ -597,7 +598,7 @@
 
       /* ============================================================ CUIDADO · cap. 6 */
       {
-        id: 'cuidado', bioma: 'git', nome: 'Bosque do Longo Agora', tech: 'Cap. 6 · Cuidado', ano: 1996, lacre: '1996, ano da Long Now Foundation',
+        id: 'cuidado', bioma: 'longoagora', nome: 'Bosque do Longo Agora', tech: 'Cap. 6 · Cuidado', ano: 1996, lacre: '1996, ano da Long Now Foundation',
         centro: [112, 50], peso: 0, cor: '#4caf50',
         posCapsula: [0, 0], posGuardiao: [2, 1], posPlaca: [-2, 2],
         placa: 'Bosque do Longo Agora. As árvores daqui foram plantadas por quem nunca vai ver a sombra delas.',
@@ -667,15 +668,15 @@
 
       /* ============================================================ REDE · posfácio */
       {
-        id: 'rede', bioma: 'rust', nome: 'Forja da Rede', tech: 'Posfácio · Castells', ano: 1996, lacre: '1996, com "A sociedade em rede"',
+        id: 'rede', bioma: 'berkeley', nome: 'Campus de Berkeley', tech: 'Posfácio · Castells', ano: 1996, lacre: '1996, com "A sociedade em rede"',
         centro: [16, 54], peso: 0, cor: '#d9773a',
         posCapsula: [0, 0], posGuardiao: [0, 3], posPlaca: [-3, -2],
-        placa: 'Forja da Rede. Aqui se forja um novo paradigma: informação processando informação.',
+        placa: 'Universidade da Califórnia em Berkeley, onde Castells ensinou de 1979 a 2003. O livro lembra o campus como domínio tradicional dos hackers: foi aqui que nasceu o BSD, o Unix de Berkeley.',
         guardiao: {
-          nome: 'Ferreira Nó',
-          visual: { pele: PELE.c, cabelo: '#2b1d14', penteado: 'longo', chapeu: 'elmo', corChapeu: '#b5652f', roupa: '#8e4a2a', calca: '#3d2a1e', item: 'lanca' },
+          nome: 'Professora Nó',
+          visual: { pele: PELE.c, cabelo: '#2b1d14', penteado: 'longo', oculos: true, roupa: '#8e4a2a', calca: '#3d2a1e', item: 'livro' },
           ola: [
-            'Chegue perto do fogo, Aprendiz. O posfácio do livro foi escrito por um sociólogo que estuda a sociedade em rede.',
+            'Sente-se, Aprendiz, o seminário já vai começar. O posfácio do livro foi escrito por um sociólogo que estuda a sociedade em rede.',
             'Para ele, cada época tem uma tecnologia-chave. Na nossa, a fonte de produtividade é a capacidade de gerar, processar e transmitir informação.',
             'Responda:'
           ],
@@ -722,27 +723,29 @@
             ['Logo todo mundo vai trabalhar de casa.', 'meio', 'O trabalho remoto cresceu muito depois de 2020, mas está longe de ser de todo mundo e varia muito por profissão.'],
             ['A empresa vai se organizar em rede.', 'acertou', 'Equipes distribuídas, terceirização global e cadeias de fornecedores conectadas viraram o padrão.']
           ],
-          inventario: ['1 modem de 28,8 kbps', '1 organograma rasgado ao meio', '1 bigorna com um cabo de rede enrolado']
+          inventario: ['1 modem de 28,8 kbps', '1 organograma rasgado ao meio', '1 crachá de visitante do campus']
         },
         fontes: [
           ['A era da informação: economia, sociedade e cultura (verbete)', 'https://en.wikipedia.org/wiki/The_Information_Age:_Economy,_Society_and_Culture'],
-          ['Manuel Castells (verbete)', 'https://pt.wikipedia.org/wiki/Manuel_Castells']
+          ['Manuel Castells (verbete)', 'https://pt.wikipedia.org/wiki/Manuel_Castells'],
+          ['Manuel Castells no Departamento de Sociologia de Berkeley', 'https://sociology.berkeley.edu/user/527'],
+          ['Berkeley Software Distribution (verbete)', 'https://pt.wikipedia.org/wiki/Berkeley_Software_Distribution']
         ],
         fragmentos: [
           'A trilogia de Castells tem três volumes: "A sociedade em rede" (1996), "O poder da identidade" (1997) e "Fim de milênio" (1998).',
           'Castells revisou bastante "A sociedade em rede" na edição de 2010, com um prefácio novo.'
         ],
         extras: [
-          { tipo: 'placa', pos: [4, -2], titulo: 'Bigorna Distribuída', texto: 'Aqui ninguém bate sozinho. Cada martelada chega por um caminho diferente.' }
+          { tipo: 'placa', pos: [4, -2], titulo: 'Unix de Berkeley', texto: 'No fim dos anos 1970, estudantes daqui começaram a distribuir o BSD, uma versão do Unix feita na universidade e passada adiante com o código.' }
         ]
       },
 
       /* ============================================================ ARQUIVO · apêndice */
       {
-        id: 'arquivo', bioma: 'flash', nome: 'Necrópole dos Mainframes', tech: 'Apêndice · Breve história', ano: 1975, lacre: '5 de março de 1975, numa garagem em Menlo Park',
+        id: 'arquivo', bioma: 'homebrew', nome: 'Garagem do Homebrew', tech: 'Apêndice · Breve história', ano: 1975, lacre: '5 de março de 1975, numa garagem em Menlo Park',
         centro: [52, 88], peso: 0, cor: '#8a7fa0',
         posCapsula: [0, 0], posGuardiao: [2, 0], posPlaca: [-2, 2],
-        placa: 'Necrópole dos Mainframes. Aqui descansam máquinas e ideias que deram lugar a outras. Leia as lápides.',
+        placa: 'Garagem do Homebrew, Menlo Park. Em março de 1975, uns trinta curiosos se reuniram numa garagem para ver um Altair. Em volta, as lápides das máquinas e ideias que vieram antes.',
         guardiao: {
           nome: 'Coveira Bit',
           visual: { pele: PELE.a, cabelo: '#2b2b2b', penteado: 'curto', chapeu: 'cartola', corChapeu: '#1f1f24', roupa: '#2f2f38', calca: '#1f1f24', item: 'pa' },
@@ -757,7 +760,7 @@
             dica: '"Homebrew" quer dizer feito em casa.'
           },
           acerto: 'Isso. A primeira reunião foi numa garagem, em março de 1975, com uns trinta curiosos e um Altair. Tome a chave.',
-          comChave: ['A cápsula está diante do mausoléu.'],
+          comChave: ['A cápsula está na frente da garagem, descendo a trilha.'],
           depois: ['Leia as lápides. Cada uma conta um capítulo real da história que o apêndice conta em forma de paródia.']
         },
         livro: {
@@ -817,7 +820,7 @@
 
       /* ============================================================ SÉTIMO DIA (final) */
       {
-        id: 'setimo', bioma: 'ia', nome: 'Santuário do Domingo', tech: 'Cap. 7 · Criatividade', ano: 2001, lacre: '2001, ano do livro',
+        id: 'setimo', bioma: 'santuario', nome: 'Santuário do Domingo', tech: 'Cap. 7 · Criatividade', ano: 2001, lacre: '2001, ano do livro',
         centro: [116, 18], peso: 0, cor: '#6fd3e0',
         posCapsula: [0, 0], posGuardiao: [2, 0], posPlaca: [-2, -3], posAltar: [-3, 2],
         placa: 'Santuário do Domingo. Sete pedras, sete valores. O último só aparece para quem viveu os outros seis.',

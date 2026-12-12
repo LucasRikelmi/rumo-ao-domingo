@@ -131,7 +131,7 @@
     brush(D.mundo.rio, 1.25, (x, y) => setG(x, y, GT.WATER));
 
     const STAMP = {
-      web(cx, cy) {
+      mosteiro(cx, cy) {
         ellipse(cx + 0.5, cy + 0.5, 9, 8.5, (x, y) => setG(x, y, GT.STONE));
         addObj('clocktower', cx - 1, cy - 4, 0, true); // no lugar da fonte: o relógio do Mosteiro
         addObj('castle', cx - 6, cy - 19, 0, true);
@@ -142,53 +142,53 @@
           addObj('lamp', Math.round(cx + Math.cos(a) * 9.6), Math.round(cy + Math.sin(a) * 9.2), 0);
         }
       },
-      git(cx, cy) {
-        // os dois braços do riacho se separam e voltam a se juntar: branch e merge
+      longoagora(cx, cy) {
+        // Bosque do Longo Agora: o riacho se divide e volta a se juntar em volta da ilha do relógio
         ellipse(cx + 0.5, cy + 0.5, 7.2, 8.4, (x, y, d) => { if (d >= 0.5) setG(x, y, GT.WATER); else resv[I(x, y)] = 1; });
         brush([[cx, cy - 8], [cx + 1, cy - 14], [cx + 3, cy - 20]], 1.0, (x, y) => setG(x, y, GT.WATER));
         brush([[cx, cy + 8], [cx - 3, cy + 12], [cx - 8, cy + 15]], 1.0, (x, y) => setG(x, y, GT.WATER));
         addObj('longclock', cx - 3, cy - 4, 0, true); // o relógio do Longo Agora, na ilha
       },
-      c(cx, cy) {
-        rect(cx - 10, cy - 8, cx + 10, cy - 4, (x, y) => {
-          if (y === cy - 4 && Math.abs(x - cx) > 1 && Math.abs(x - cx - 7) > 1 && px.hash(x, y, 9) < 0.35) return;
-          setG(x, y, GT.ROCK);
-        });
-        addObj('mine', cx - 1, cy - 5, 0, true);
-        addObj('mine', cx + 6, cy - 5, 0, true);
-        rect(cx + 6, cy + 3, cx + 10, cy + 5, (x, y) => { setG(x, y, GT.PIT, 1); meta[I(x, y)] = 2; });
-        addObj('cart', cx + 2, cy - 3, 0);
+      // Belgrado, 1999: praça, estúdio da Rádio B92 com a antena e blocos de apartamentos
+      belgrado(cx, cy) {
+        rect(cx - 6, cy - 3, cx + 6, cy + 4, (x, y) => setG(x, y, GT.STONE));
+        addObj('studio', cx - 9, cy - 7, 0, true);
+        addObj('antenna', cx - 4, cy - 8, 0, true);
+        addObj('block', cx + 2, cy - 9, 0, true);
+        addObj('block', cx + 6, cy - 8, 1, true);
+        [[-6, -3], [6, -3], [-6, 4], [6, 4]].forEach(([dx, dy]) => addObj('lamp', cx + dx, cy + dy, 0));
       },
-      linux(cx, cy) {
-        ellipse(cx + 7.5, cy + 5.5, 4.6, 3.1, (x, y) => setG(x, y, GT.ICE));
-        addObj('cabin', cx - 8, cy - 6, 0, true);
-        addObj('antenna', cx - 4, cy - 9, 0, true); // a antena da rádio livre
+      // Universidade de Helsinki, 1991: praça com neve diante do prédio principal e a baía congelada
+      helsinki(cx, cy) {
+        ellipse(cx + 0.5, cy + 1, 7.5, 4.5, (x, y) => setG(x, y, GT.STONE));
+        addObj('univ', cx - 3, cy - 8, 0, true);
+        ellipse(cx + 11.5, cy + 6.5, 4.6, 3.1, (x, y) => setG(x, y, GT.ICE));
+        [[-7, -1], [7, -1], [-6, 4], [7, 3]].forEach(([dx, dy]) => addObj('lamp', cx + dx, cy + dy, 0));
       },
-      rust(cx, cy) {
-        addObj('forge', cx + 5, cy - 5, 0, true);
+      // Campus de Berkeley: o Campanile, dois pilares de granito, o riacho e carvalhos
+      berkeley(cx, cy) {
+        addObj('campanile', cx + 5, cy - 8, 0, true); // Sather Tower
         addObj('pillar', cx - 2, cy + 3, 0, true);
         addObj('pillar', cx + 2, cy + 3, 0, true);
         ellipse(cx - 7.5, cy + 9.5, 3.6, 2.6, (x, y) => setG(x, y, GT.WATER, 3));
-        [[-12, 7], [-4, 8], [-11, 12], [-5, 12]].forEach(([dx, dy], k) => addObj('palm', cx + dx, cy + dy, k));
+        [[-12, 7], [-4, 8], [-11, 12], [-5, 12]].forEach(([dx, dy], k) => addObj(k % 2 ? 'tree' : 'palm', cx + dx, cy + dy, k));
       },
-      python(cx, cy) {
-        // fileiras de sebes recuando de 4 em 4: indentação literal
+      jardins(cx, cy) {
+        // Jardins do Tempo Livre: fileiras de sebes em degraus, um lago e duas lanternas
         [[-11, -6], [-9, -2], [-7, 2], [-5, -2]].forEach(([dy, x0]) => { for (let x = cx + x0; x <= cx + 9; x++) setG(x, cy + dy, GT.HEDGE); });
         ellipse(cx - 6.5, cy + 6.5, 4.2, 2.7, (x, y) => setG(x, y, GT.WATER, 3));
         addObj('lantern', cx - 3, cy + 3, 0, true);
         addObj('lantern', cx + 3, cy + 3, 0, true);
       },
-      js(cx, cy) {
-        addObj('pdp1', cx - 12, cy - 4, 0, true); // o PDP-1 dos hackers do MIT
-        // o event loop: um caminho em círculo
+      // MIT: o PDP-1, o circuito da maquete de trem (o clube de ferromodelismo) e a Grande Cúpula
+      mit(cx, cy) {
+        addObj('pdp1', cx - 12, cy - 4, 0, true);
         ellipse(cx + 0.5, cy + 0.5, 7.4, 7.4, (x, y, d) => { if (d > 0.55) setG(x, y, GT.PATH); else resv[I(x, y)] = 1; });
-        // Poço do Callback Hell: degraus concêntricos, cada um mais fundo
-        for (let y = 0; y < 7; y++) for (let x = 0; x < 7; x++) {
-          setG(cx + 6 + x, cy + 6 + y, GT.PIT, 1);
-          meta[I(cx + 6 + x, cy + 6 + y)] = Math.min(x, y, 6 - x, 6 - y);
-        }
+        addObj('train', cx - 1, cy - 7, 0);
+        addObj('dome', cx + 5, cy + 6, 0, true);
       },
-      docker(cx, cy) {
+      // Vale do Silício: a baía, o píer e escritórios dos anos 1990
+      vale(cx, cy) {
         const L = D.mundo.lago;
         ellipse(L.c[0], L.c[1], L.r[0] + 1.8, L.r[1] + 1.8, (x, y) => { const i = I(x, y); if (ground[i] !== GT.WATER) { ground[i] = GT.SAND; resv[i] = 1; } });
         ellipse(L.c[0], L.c[1], L.r[0], L.r[1], (x, y) => setG(x, y, GT.WATER, 3));
@@ -197,21 +197,21 @@
         rect(cx + 2, cy + 13, cx + 12, cy + 14, dock);
         addObj('bollard', cx + 5, cy + 14, 0, true);
         addObj('bollard', cx + 8, cy + 14, 0, true);
-        for (let x = cx - 6; x <= cx - 2; x++) addObj('container', x, cy - 4, (x * 7) % 6);
-        for (let x = cx - 6; x <= cx - 3; x++) addObj('container', x, cy - 5, (x * 5 + 1) % 6);
-        for (let x = cx + 4; x <= cx + 8; x++) addObj('container', x, cy - 3, (x * 3 + 2) % 6);
-        addObj('crate', cx - 1, cy + 1, 0); addObj('barrel', cx - 2, cy + 2, 0);
-        addObj('crate', cx + 6, cy + 1, 0); addObj('barrel', cx + 6, cy + 2, 0);
+        addObj('office', cx - 8, cy - 6, 0, true);
+        addObj('office', cx + 3, cy - 4, 1, true);
+        addObj('palm', cx - 2, cy + 1, 0); addObj('palm', cx + 7, cy + 1, 1);
       },
-      flash(cx, cy) {
-        addObj('mausoleum', cx - 1, cy - 9, 0, true);
+      // Garagem do Homebrew: a garagem de 1975 e, em volta, as lápides de máquinas e ideias
+      homebrew(cx, cy) {
+        addObj('garage', cx - 1, cy - 9, 0, true);
         for (let x = cx - 9; x <= cx + 9; x += 3) {
           if (Math.abs(x - cx) < 2) continue;
           addObj('tomb', x, cy - 6, (x * 7) % 3);
           addObj('tomb', x, cy + 7, (x * 5) % 3);
         }
       },
-      sql(cx, cy) {
+      // Academia de Platão: biblioteca sem cadeado, colunata e oliveiras em volta
+      academia(cx, cy) {
         rect(cx - 8, cy - 7, cx + 8, cy + 7, (x, y) => setG(x, y, GT.FLOOR));
         const wall = (x, y) => { if (px.hash(x, y, 21) < 0.3) { resv[I(x, y)] = 1; return; } setG(x, y, GT.WALL); };
         for (let x = cx - 9; x <= cx + 9; x++) { wall(x, cy - 8); wall(x, cy + 8); }
@@ -221,9 +221,10 @@
           addObj('shelf', cx + k, cy + dy, k * 3 + dy + 9, true);
         }
         addObj('table', cx + 3, cy - 7, 0);
+        [-7, -4, 4, 7].forEach((dx) => addObj('pillar', cx + dx, cy - 10, 0)); // colunata
         addObj('table', cx - 5, cy + 7, 0);
       },
-      ia(cx, cy) {
+      santuario(cx, cy) {
         addObj('observatory', cx + 4, cy - 9, 0, true);
         ellipse(cx + 0.5, cy + 0.5, 6, 6, (x, y) => (resv[I(x, y)] = 1));
         for (let k = 0; k < 12; k++) {
@@ -251,12 +252,12 @@
       if (!border[i] || resv[i] || ground[i] !== GT.BASE) continue;
       const x = i % W, y = (i / W) | 0, h = px.hash(x, y, S + 3), v = (h * 1000) | 0;
       switch (bioAt(i)) {
-        case 'web': ground[i] = GT.WALL; break;
-        case 'sql': if (h < 0.72) ground[i] = GT.WALL; else addObj('bush', x, y, v); break;
-        case 'c': case 'rust': case 'ia': ground[i] = GT.ROCK; break;
-        case 'linux': if (h < 0.45 && addObj('pine', x, y, v) >= 0) break; ground[i] = GT.ROCK; break;
-        case 'python': ground[i] = GT.HEDGE; break;
-        case 'flash': if (addObj(h < 0.6 ? 'deadtree' : h < 0.85 ? 'bush' : 'tomb', x, y, v) < 0) ground[i] = GT.ROCK; break;
+        case 'mosteiro': ground[i] = GT.WALL; break;
+        case 'academia': if (h < 0.72) ground[i] = GT.WALL; else addObj('bush', x, y, v); break;
+        case 'berkeley': case 'santuario': ground[i] = GT.ROCK; break;
+        case 'helsinki': if (h < 0.45 && addObj('pine', x, y, v) >= 0) break; ground[i] = GT.ROCK; break;
+        case 'jardins': ground[i] = GT.HEDGE; break;
+        case 'homebrew': if (addObj(h < 0.6 ? 'deadtree' : h < 0.85 ? 'bush' : 'tomb', x, y, v) < 0) ground[i] = GT.ROCK; break;
         default: if (addObj(h < 0.72 ? 'tree' : 'bush', x, y, v) < 0) ground[i] = GT.ROCK;
       }
     }
@@ -276,54 +277,55 @@
       if (resv[i] || border[i] || ground[i] !== GT.BASE || objAt[i] >= 0) continue;
       const k = region[i], h = px.hash(x, y, S + 4), n = px.fbm(x * 0.11, y * 0.11, S + 10 + k), v = (h * 1000) | 0;
       switch (bioOf(regs[k])) {
-        case 'git':
+        case 'longoagora':
           if (n > 0.5 && h < 0.8) { if (h < 0.22 && free2(x, y, k)) addObj('bigtree', x, y, v); else addObj('tree', x, y, v); }
           else if (h < 0.035) addObj('bush', x, y, v);
           else if (h < 0.045) addObj('stump', x, y, v);
           break;
-        case 'c':
-          if (n > 0.6) ground[i] = GT.ROCK;
-          else if (h < 0.045) addObj('rock', x, y, v);
-          else if (h < 0.06) addObj('rock', x, y, 2);
-          else if (h < 0.064) addObj('cart', x, y, v);
+        case 'belgrado': // parque urbano: árvores, arbustos e postes
+          if (n > 0.62 && h < 0.4) addObj(h < 0.18 ? 'tree' : 'bush', x, y, v);
+          else if (h < 0.01) addObj('lamp', x, y, v);
+          else if (h < 0.018) addObj('tree', x, y, v);
           break;
-        case 'linux':
+        case 'helsinki':
           if (n > 0.55 && h < 0.55) addObj('pine', x, y, v);
           else if (h < 0.025) addObj('rock', x, y, v);
           else if (h < 0.035) addObj('bush', x, y, v);
           break;
-        case 'rust':
-          if (n > 0.66) ground[i] = GT.ROCK;
-          else if (h < 0.022) addObj('cactus', x, y, v);
-          else if (h < 0.04) addObj('rock', x, y, v);
+        case 'berkeley': // colinas douradas com carvalhos e algumas palmeiras
+          if (n > 0.7) ground[i] = GT.ROCK;
+          else if (h < 0.02) addObj('tree', x, y, v);
+          else if (h < 0.025) addObj('palm', x, y, v);
+          else if (h < 0.036) addObj('rock', x, y, v);
           break;
-        case 'python':
+        case 'jardins':
           if (h < 0.02) addObj('tree', x, y, v);
           else if (h < 0.028) addObj('flowerbed', x, y, v);
           else if (h < 0.031) addObj('lantern', x, y, v);
           break;
-        case 'js':
+        case 'mit':
           if (n > 0.62 && h < 0.45) addObj(h < 0.15 ? 'tree' : 'bush', x, y, v);
           else if (h < 0.012) addObj('tree', x, y, v);
           break;
-        case 'docker':
+        case 'vale':
           if (n > 0.64 && h < 0.4) addObj(h < 0.15 ? 'tree' : 'bush', x, y, v);
           else if (h < 0.01) addObj('tree', x, y, v);
+          else if (h < 0.014) addObj('palm', x, y, v);
           break;
-        case 'flash':
+        case 'homebrew':
           if (h < 0.035) addObj('deadtree', x, y, v);
           else if (h < 0.05) addObj('tomb', x, y, v);
           else if (h < 0.06) addObj('bush', x, y, v);
           break;
-        case 'sql':
+        case 'academia':
           if (n > 0.64 && h < 0.4) addObj('tree', x, y, v);
           else if (h < 0.015) addObj('rock', x, y, v);
           break;
-        case 'ia':
+        case 'santuario':
           if (n > 0.66 && h < 0.35) ground[i] = GT.ROCK;
           else if (h < 0.025) addObj('rock', x, y, v);
           break;
-        case 'web':
+        case 'mosteiro':
           if (h < 0.02) addObj('tree', x, y, v);
           else if (h < 0.026) addObj('flowerbed', x, y, v);
           break;
@@ -396,7 +398,7 @@
           const g = ground[j];
           if (g === GT.WATER) { if (cw) { ground[j] = GT.BRIDGE; resv[j] = 1; } continue; }
           if (!killObj(j)) continue;
-          if (g === GT.BASE || g === GT.ROCK || g === GT.WALL || g === GT.HEDGE || g === GT.SAND) ground[j] = bioAt(j) === 'web' ? GT.STONE : GT.PATH;
+          if (g === GT.BASE || g === GT.ROCK || g === GT.WALL || g === GT.HEDGE || g === GT.SAND) ground[j] = bioAt(j) === 'mosteiro' ? GT.STONE : GT.PATH;
           resv[j] = 1;
         }
       }

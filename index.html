@@ -119,10 +119,12 @@
   <!-- Modal: mapa -->
   <div id="m-map" class="modal" role="dialog" aria-modal="true" aria-labelledby="map-t" hidden>
     <div class="paper sheet">
-      <header class="sheet-head"><h2 id="map-t">Mapa</h2><p id="map-sum"></p></header>
+      <header class="sheet-head"><h2 id="map-t">Mapa da rede</h2><p id="map-sum"></p></header>
       <button class="x" type="button" data-close aria-label="Fechar">×</button>
-      <div class="map-wrap"><canvas id="map-cv" aria-label="Mapa do mundo"></canvas><div id="map-labels"></div></div>
-      <p class="legend"><span><i class="lg closed"></i>cápsula lacrada</span><span><i class="lg open"></i>cápsula aberta</span><span><i class="lg you"></i>você</span><span>Névoa: região ainda não visitada</span></p>
+      <div class="map-wrap"><canvas id="map-cv" aria-hidden="true"></canvas><div id="map-labels" aria-hidden="true"></div></div>
+      <ul id="map-list" class="sr-only" aria-label="Nós visitados e suas ligações"></ul>
+      <p class="legend"><span><i class="lg node"></i>nó visitado</span><span><i class="lg open"></i>cápsula aberta</span><span><i class="lg closed"></i>cápsula lacrada</span><span><i class="lg you"></i>você</span><span>Tracejado: ligação para um nó ainda desconhecido</span></p>
+      <p class="map-note">Desenhado como o primeiro mapa da ARPANET, de 1969: cada lugar é um nó, cada trilha é um enlace.</p>
     </div>
   </div>
 

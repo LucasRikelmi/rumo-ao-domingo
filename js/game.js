@@ -13,7 +13,7 @@
   const cv = $('screen'), ctx = cv.getContext('2d', { alpha: false });
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  let world = null, VW = 320, VH = 240, curRegion = -1, target = null, cut = null, saveAcc = 0, touchMode = false, ambient = 'web', lastErr = null;
+  let world = null, VW = 320, VH = 240, curRegion = -1, target = null, cut = null, saveAcc = 0, touchMode = false, ambient = 'mosteiro', lastErr = null;
   const cam = { x: 0, y: 0 }, keys = new Set(), stickV = { x: 0, y: 0 }, parts = [], bursts = [], tint = { r: 0, g: 0, b: 0, a: 0 };
   G.year = new Date().getFullYear();
   G.t = 0;
@@ -377,12 +377,13 @@
   }
 
   /* ------------------------------------------------------------ ambiente: tinta, luzes, partículas */
-  const TINT = { c: [14, 8, 2, 0.3], ia: [8, 14, 46, 0.46], flash: [26, 30, 38, 0.26], git: [0, 26, 8, 0.1], linux: [220, 232, 255, 0.05], rust: [255, 150, 70, 0.05] };
+  // tinta de cor por bioma: o frio de Helsinki, o crepúsculo de Belgrado, o sol da Califórnia...
+  const TINT = { helsinki: [220, 232, 255, 0.06], belgrado: [40, 24, 64, 0.14], berkeley: [255, 190, 90, 0.05], homebrew: [26, 30, 38, 0.26], longoagora: [0, 26, 8, 0.1], santuario: [8, 14, 46, 0.46] };
   function updTint(dt) {
     const t = TINT[ambient] || [0, 0, 0, 0], k = Math.min(1, dt * 1.6);
     tint.r += (t[0] - tint.r) * k; tint.g += (t[1] - tint.g) * k; tint.b += (t[2] - tint.b) * k; tint.a += (t[3] - tint.a) * k;
   }
-  const AMB = { web: ['bit', 12], git: ['leaf', 16], c: ['dust', 22], linux: ['snow', 70], rust: ['sand', 36], python: ['firefly', 14], js: ['petal', 20], docker: ['spark', 10], flash: ['fog', 9], sql: ['mote', 18], ia: ['token', 26] };
+  const AMB = { mosteiro: ['mote', 12], helsinki: ['snow', 70], mit: ['bit', 16], jardins: ['firefly', 14], vale: ['spark', 10], academia: ['leaf', 12], belgrado: ['dust', 18], longoagora: ['leaf', 16], berkeley: ['leaf', 14], homebrew: ['fog', 9], santuario: ['token', 26] };
   function spawnP(kind) {
     const q = { kind, x: cam.x + Math.random() * VW, y: cam.y + Math.random() * VH, vx: 0, vy: 0, s: Math.random() * 100 };
     switch (kind) {
@@ -397,7 +398,7 @@
     return q;
   }
   function updParticles(dt) {
-    const a = AMB[ambient] || AMB.web, n = reduced ? Math.ceil(a[1] / 3) : a[1];
+    const a = AMB[ambient] || AMB.mosteiro, n = reduced ? Math.ceil(a[1] / 3) : a[1];
     while (parts.length < n) parts.push(spawnP(a[0]));
     if (parts.length > n) parts.length = n;
     for (let i = 0; i < parts.length; i++) {
@@ -532,15 +533,6 @@
       if (world.ground[ty * W + tx] !== GT.WATER) continue;
       const h = px.hash(tx, ty, 5), ph = (G.t * 0.8 + h * 10) % 3;
       if (ph < 0.7) ctx.fillRect(tx * 16 + 2 + (((h * 97) | 0) % 11) - cx, ty * 16 + 3 + (((h * 53) | 0) % 10) - cy, ph < 0.35 ? 2 : 3, 1);
-    }
-  }
-  function fountainFx(cx, cy) {
-    const hub = D.regioes[0], fx = hub.centro[0] * 16 + 8 - cx, fy = (hub.centro[1] - 1) * 16 + 6 - cy;
-    if (fx < -40 || fx > VW + 40 || fy < -40 || fy > VH + 40) return;
-    ctx.fillStyle = '#dff3ff';
-    for (let k = 0; k < 10; k++) {
-      const t = (G.t * 1.1 + k / 10) % 1, a = k * 0.63;
-      ctx.fillRect(Math.round(fx + Math.cos(a) * t * 13), Math.round(fy - 3 + t * t * 20 - (1 - t) * 3), 1, 1);
     }
   }
   /* da sexta ao domingo: o mundo começa cinzento e esquenta a cada cápsula aberta */

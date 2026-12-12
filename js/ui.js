@@ -333,25 +333,61 @@
     return li;
   };
 
-  /* ---- mapa ---- */
+  /* ---- mapa: a rede, desenhada como o diagrama da ARPANET de 1969 ----
+     Cada região é um nó (círculo) e cada trilha de D.conexoes é um enlace em linha reta.
+     O relevo do mundo fica apagado por baixo; regiões não visitadas ficam na névoa. */
   ui.showMap = function () {
-    const w = CT.world, cv = $('map-cv'), S = 6, seen = new Set(G.save.seen);
+    const w = CT.world, cv = $('map-cv'), S = 6, seen = new Set(G.save.seen), opened = new Set(G.save.opened);
     cv.width = w.W * S; cv.height = w.H * S;
     const g = cv.getContext('2d');
-    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
-    g.drawImage(w.canvas, 0, 0, cv.width, cv.height);
-    g.fillStyle = 'rgba(42,30,18,0.9)';
+    g.fillStyle = '#07100a'; g.fillRect(0, 0, cv.width, cv.height);
+    g.save(); g.globalAlpha = 0.2; g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+    g.drawImage(w.canvas, 0, 0, cv.width, cv.height); g.restore();
+    g.fillStyle = 'rgba(7,16,10,0.88)';
     for (let y = 0; y < w.H; y++) for (let x = 0; x < w.W; x++) if (!seen.has(D.regioes[w.region[y * w.W + x]].id)) g.fillRect(x * S, y * S, S, S);
+    g.strokeStyle = 'rgba(125,255,154,0.07)'; g.lineWidth = 1;
+    g.beginPath();
+    for (let x = 0; x <= cv.width; x += 4 * S) { g.moveTo(x + 0.5, 0); g.lineTo(x + 0.5, cv.height); }
+    for (let y = 0; y <= cv.height; y += 4 * S) { g.moveTo(0, y + 0.5); g.lineTo(cv.width, y + 0.5); }
+    g.stroke();
+    const ctr = (r) => [(r.centro[0] + 0.5) * S, (r.centro[1] + 0.5) * S];
+    const links = {};
+    D.conexoes.forEach(([a, b]) => {
+      (links[a] = links[a] || []).push(b); (links[b] = links[b] || []).push(a);
+      const ka = seen.has(a), kb = seen.has(b);
+      if (!ka && !kb) return;
+      const [x1, y1] = ctr(G.reg(a)), [x2, y2] = ctr(G.reg(b));
+      g.setLineDash(ka && kb ? [] : [7, 7]);
+      g.strokeStyle = ka && kb ? 'rgba(125,255,154,0.8)' : 'rgba(125,255,154,0.32)';
+      g.lineWidth = 3;
+      g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+    });
+    g.setLineDash([]);
+    D.regioes.forEach((r) => {
+      const [x, y] = ctr(r), k = seen.has(r.id), o = opened.has(r.id);
+      g.lineWidth = 3;
+      g.fillStyle = o ? '#ffb347' : '#07100a';
+      g.strokeStyle = o ? '#ffe0a8' : k ? '#7dff9a' : 'rgba(125,255,154,0.32)';
+      g.beginPath(); g.arc(x, y, 12, 0, Math.PI * 2); g.fill(); g.stroke();
+      if (k) { g.fillStyle = o ? '#3a2408' : '#7dff9a'; g.fillRect(x - 4, y - 4, 8, 8); } // o "hospedeiro" ligado ao nó
+    });
     const lab = $('map-labels');
     lab.textContent = '';
     const pos = (x, y, e) => { e.style.left = (x / w.W) * 100 + '%'; e.style.top = (y / w.H) * 100 + '%'; return e; };
     D.regioes.forEach((r) => {
       const known = seen.has(r.id);
-      lab.appendChild(pos(r.centro[0] + 0.5, r.centro[1] - 3, el('span', 'map-lbl' + (known ? '' : ' unk'), known ? r.nome : '???')));
-      if (known) { const e = w.capsuleOf[r.id]; lab.appendChild(pos(e.tx + 0.5, e.ty + 0.5, el('i', 'map-cap ' + (G.save.opened.includes(r.id) ? 'open' : 'closed')))); }
+      lab.appendChild(pos(r.centro[0] + 0.5, r.centro[1] - 3.2, el('span', 'map-lbl' + (known ? '' : ' unk'), known ? r.nome : '???')));
+      if (known && !opened.has(r.id)) { const e = w.capsuleOf[r.id]; lab.appendChild(pos(e.tx + 0.5, e.ty + 0.5, el('i', 'map-cap closed'))); }
     });
     lab.appendChild(pos(G.player.x / 16, (G.player.y - 6) / 16, el('i', 'map-you')));
-    $('map-sum').textContent = seen.size + ' de ' + D.regioes.length + ' regiões visitadas';
+    // a mesma rede em texto, para leitor de tela
+    const list = $('map-list');
+    list.textContent = '';
+    D.regioes.filter((r) => seen.has(r.id)).forEach((r) => {
+      const viz = (links[r.id] || []).map((id) => (seen.has(id) ? G.reg(id).nome : 'região não visitada'));
+      list.appendChild(el('li', null, r.nome + (opened.has(r.id) ? ' (cápsula aberta)' : ' (cápsula lacrada)') + '. Ligada a: ' + viz.join('; ') + '.'));
+    });
+    $('map-sum').textContent = seen.size + ' de ' + D.regioes.length + ' nós visitados · ' + opened.size + ' cápsulas abertas';
     ui.openModal('m-map');
   };
 

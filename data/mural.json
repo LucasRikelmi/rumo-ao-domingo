@@ -1,3 +1,17 @@
 {
-  "ideias": []
+  "ideias": [
+    {
+      "numero": 1,
+      "url": "https://github.com/LucasRikelmi/rumo-ao-domingo/issues/1",
+      "autor": "LucasRikelmi",
+      "nome": "Luccas",
+      "ideia": "Criar softwares que colaborem para a melhoria de qualidade de vida das pessoas.",
+      "previsoes": [
+        "Carros voarão.",
+        "O trabalho remoto será padrão.",
+        "Existirá teletransporte."
+      ],
+      "criadaEm": "2026-12-12T00:25:10Z"
+    }
+  ]
 }

@@ -1110,21 +1110,22 @@
 
   /* ------------------------------------------------------------ ícones da interface (12x12) */
   px.icon = function (name) {
-    const b = new Buf(12, 12), K = C('#2a1a0f');
+    const b = new Buf(12, 12), K = C('#2a1a0f'), L = C('#c8f7b4');
     switch (name) {
       case 'capsula': b.rect(4, 2, 4, 9, C('#eef3f6')); b.rect(6, 2, 2, 9, C('#8794a0')); b.rect(5, 1, 2, 1, C('#eef3f6')); b.rect(4, 6, 4, 2, C('#2f9c90')); break;
       case 'disquete': b.rect(1, 1, 10, 10, C('#2b3f7a')); b.rect(3, 1, 5, 3, C('#c9d1d9')); b.rect(2, 6, 8, 4, C('#f4efe2')); b.set(10, 1, 0); break;
       case 'mapa': b.rect(1, 2, 3, 8, C('#e9d6a0')); b.rect(4, 2, 4, 8, C('#d4bd82')); b.rect(8, 2, 3, 8, C('#e9d6a0')); b.rect(2, 4, 1, 3, C('#6aa84f')); [[5, 4], [6, 5], [5, 6], [6, 7]].forEach(([x, y]) => b.set(x, y, C('#c0392b'))); break;
       case 'album': b.rect(2, 1, 8, 10, C('#b5332a')); b.rect(9, 2, 1, 9, C('#f2ead8')); b.rect(3, 1, 1, 10, C('#7e1f19')); b.rect(5, 4, 3, 2, C('#e8c547')); break;
+      // traço em fósforo: o marrom antigo sumia no fundo escuro do HUD
       case 'som2': case 'som1': case 'som0':
-        b.rect(1, 4, 2, 4, K); b.rect(3, 3, 1, 6, K); b.rect(4, 2, 1, 8, K);
+        b.rect(1, 4, 2, 4, L); b.rect(3, 3, 1, 6, L); b.rect(4, 2, 1, 8, L);
         if (name === 'som0') { const r = C('#b5332a'); for (let i = 0; i < 4; i++) { b.set(7 + i, 4 + i, r); b.set(10 - i, 4 + i, r); } }
         else {
-          b.set(6, 4, K); b.rect(7, 5, 1, 2, K); b.set(6, 7, K);
-          if (name === 'som2') { b.set(8, 2, K); b.set(9, 3, K); b.rect(10, 4, 1, 4, K); b.set(9, 8, K); b.set(8, 9, K); }
+          b.set(6, 4, L); b.rect(7, 5, 1, 2, L); b.set(6, 7, L);
+          if (name === 'som2') { b.set(8, 2, L); b.set(9, 3, L); b.rect(10, 4, 1, 4, L); b.set(9, 8, L); b.set(8, 9, L); }
         }
         return b.canvas();
-      case 'ajuda': b.rect(4, 2, 4, 1, K); b.set(3, 3, K); b.set(8, 3, K); b.set(8, 4, K); b.set(7, 5, K); b.set(6, 6, K); b.set(6, 7, K); b.set(6, 9, K); return b.canvas();
+      case 'ajuda': b.rect(4, 2, 4, 1, L); b.set(3, 3, L); b.set(8, 3, L); b.set(8, 4, L); b.set(7, 5, L); b.set(6, 6, L); b.set(6, 7, L); b.set(6, 9, L); return b.canvas();
     }
     b.outline(K);
     return b.canvas();

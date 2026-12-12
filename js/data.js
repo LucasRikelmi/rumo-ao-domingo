@@ -3,7 +3,7 @@
    --------------------------------------------------------------------------
    Só conteúdo. O motor (pixel.js, world.js, game.js) não conhece nenhum texto.
    Base: HIMANEN, Pekka. A ética dos hackers e o espírito da era da informação.
-   Rio de Janeiro: Campus, 2001 (prólogo de Linus Torvalds, posfácio de
+   Rio de Janeiro: Campus, 2001 (prefácio de Linus Torvalds, posfácio de
    Manuel Castells).
 
    Regras de conteúdo:
@@ -155,31 +155,31 @@
         ]
       },
 
-      /* ============================================================ PRÓLOGO · Lei de Linus */
+      /* ============================================================ PREFÁCIO · Lei de Linus */
       {
-        id: 'prologo', bioma: 'helsinki', nome: 'Universidade de Helsinque', tech: 'Prólogo · A Lei de Linus', ano: 1991, lacre: '25 de agosto de 1991, na Usenet',
+        id: 'prologo', bioma: 'helsinki', nome: 'Universidade de Helsinque', tech: 'Prefácio · A Lei de Linus', ano: 1991, lacre: '25 de agosto de 1991, na Usenet',
         centro: [66, 16], peso: 0, cor: '#a8977e',
         posCapsula: [0, 0], posGuardiao: [2, 0], posPlaca: [-3, 2],
-        placa: 'Universidade de Helsinque, Finlândia. Em 1991, um estudante de computação daqui começou o Linux no computador de casa, só por diversão. É ele quem escreve o prólogo do livro.',
+        placa: 'Universidade de Helsinque, Finlândia. Em 1991, um estudante de computação daqui começou o Linux no computador de casa, só por diversão. É ele quem escreve o prefácio do livro.',
         guardiao: {
           nome: 'Monitora Aurora',
           visual: { pele: PELE.a, cabelo: '#e8d49a', penteado: 'longo', chapeu: 'boina', corChapeu: '#2a5aa0', roupa: '#2a5aa0', calca: '#20262e', cachecol: '#f4f8fc', item: 'disquete' },
           ola: [
             'Bem-vindo a Helsinque, Aprendiz. No inverno escurece cedo, e muita gente aqui passa a noite diante de uma tela. Nem sempre por obrigação.',
-            'O prólogo do livro foi escrito pelo criador do Linux. Ele propõe uma lei sobre o que move as pessoas, e diz que os hackers já passaram da primeira fase.',
+            'O prefácio do livro foi escrito pelo criador do Linux. Ele propõe uma lei sobre o que move as pessoas, e diz que os hackers já passaram da primeira fase.',
             'Diga lá:'
           ],
           pergunta: {
-            texto: 'Pela "Lei de Linus" do prólogo, em que ordem as motivações evoluem?',
+            texto: 'Pela "Lei de Linus" do prefácio, em que ordem as motivações evoluem?',
             opcoes: ['Sobrevivência, vida social, diversão', 'Dinheiro, fama, poder', 'Diversão, trabalho, sobrevivência'], certa: 0,
             dica: 'Começa no que todo ser vivo precisa e termina no que dá sentido à vida.'
           },
           acerto: 'Exato. Primeiro sobreviver, depois os laços sociais, e por fim a diversão, no sentido de algo que apaixona. Tome a chave.',
           comChave: ['A cápsula está na praça, em frente ao prédio da universidade.'],
-          depois: ['Repare: dinheiro compra sobrevivência, mas não compra amigos nem paixão. É o que o prólogo diz, com outras palavras.']
+          depois: ['Repare: dinheiro compra sobrevivência, mas não compra amigos nem paixão. É o que o prefácio diz, com outras palavras.']
         },
         livro: {
-          onde: 'Prólogo, de Linus Torvalds: "O que faz o coração de um hacker bater mais rápido, também conhecido como a Lei de Linus"',
+          onde: 'Prefácio, de Linus Torvalds: "O que faz o coração de um hacker bater mais rápido, também conhecido como a Lei de Linus"',
           resumo: [
             'Torvalds propõe que tudo o que nos motiva cabe em três categorias, que se sucedem: sobrevivência, vida social e diversão.',
             'Para ele, os hackers são pessoas que já não programam para sobreviver. Programam porque é interessante, e porque fazem isso junto com outras pessoas.',
@@ -199,7 +199,7 @@
             [1987, 'Andrew Tanenbaum lança o Minix, um sistema didático parecido com o Unix.'],
             [1991, 'Em 25 de agosto, Linus Torvalds anuncia no grupo comp.os.minix o sistema que viria a ser o Linux.'],
             [1992, 'O Linux passa a ser distribuído sob a licença GPL, do projeto GNU.'],
-            [2001, 'Torvalds escreve o prólogo de "A ética dos hackers".'],
+            [2001, 'Torvalds escreve o prefácio de "A ética dos hackers".'],
             [2008, 'É lançado o primeiro celular Android, cujo sistema usa o núcleo Linux.'],
             [2017, 'Todos os 500 supercomputadores da lista TOP500 passam a rodar Linux.']
           ],
@@ -220,7 +220,7 @@
           ['Estatísticas de sistemas operacionais da TOP500', 'https://www.top500.org/statistics/list/']
         ],
         fragmentos: [
-          'Existem duas "Leis de Linus". A do prólogo fala de motivação. A outra, batizada por Eric Raymond, diz que "com olhos suficientes, todo bug é superficial".',
+          'Existem duas "Leis de Linus". A do prefácio fala de motivação. A outra, batizada por Eric Raymond, diz que "com olhos suficientes, todo bug é superficial".',
           'O anúncio do Linux foi feito num grupo de discussão sobre o Minix, o sistema que Torvalds usava e queria melhorar.'
         ],
         extras: [
@@ -255,7 +255,7 @@
         livro: {
           onde: 'Capítulo 1, "A ética dos hackers no trabalho"',
           resumo: [
-            'O capítulo abre com o prólogo de Torvalds: para um hacker, o computador já é uma diversão. Himanen mostra que outros pioneiros, como Vint Cerf, um dos pais da internet, e Steve Wozniak, descrevem a programação do mesmo jeito.',
+            'O capítulo abre com o prefácio de Torvalds: para um hacker, o computador já é uma diversão. Himanen mostra que outros pioneiros, como Vint Cerf, um dos pais da internet, e Steve Wozniak, descrevem a programação do mesmo jeito.',
             'O contraste é com a ética protestante. Nela, o trabalho é dever e o sofrimento faz parte dele. Na ética hacker, o trabalho é paixão: o centro de gravidade volta da sexta-feira para o domingo.',
             'Himanen lembra que a ideia não é nova. A academia e os artistas sempre trabalharam assim. Os hackers a levaram para a economia da informação.'
           ]
@@ -868,7 +868,7 @@
             [1961, 'Os hackers do MIT começam a programar o PDP-1.'],
             [1985, 'O Manifesto GNU propõe compartilhar software como dever ético.'],
             [1991, 'Nascem o Linux e a Web.'],
-            [2001, 'Himanen publica "A ética dos hackers", com prólogo de Torvalds e posfácio de Castells.'],
+            [2001, 'Himanen publica "A ética dos hackers", com prefácio de Torvalds e posfácio de Castells.'],
             [2026, 'Você abre esta cápsula.']
           ],
           artefato: {

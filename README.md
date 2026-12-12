@@ -1,6 +1,6 @@
 # Rumo ao Domingo
 
-Jogo de aventura em pixel art, visto de cima, sobre o livro **A ética dos hackers e o espírito da era da informação**, de Pekka Himanen (Rio de Janeiro: Campus, 2001), com prólogo de Linus Torvalds e posfácio de Manuel Castells.
+Jogo de aventura em pixel art, visto de cima, sobre o livro **A ética dos hackers e o espírito da era da informação**, de Pekka Himanen (Rio de Janeiro: Campus, 2001), com prefácio de Linus Torvalds e posfácio de Manuel Castells.
 
 Você começa no **Mosteiro da Sexta-feira**, que representa a ética protestante do trabalho descrita por Max Weber. Atravessa lugares citados no livro (a Universidade de Helsinque, o MIT, o Vale do Silício, a Academia de Platão, a Rádio B92 de Belgrado, Berkeley, a garagem do Homebrew), cada um ligado a um valor da ética hacker, e chega ao **Santuário do Domingo**. Em cada região, um guardião faz uma pergunta sobre o capítulo. Quem acerta recebe a chave de uma cápsula com:
 
@@ -26,7 +26,7 @@ Cada região é um lugar citado no livro, conferido em fonte pública. Só o com
 | Região | Parte do livro | Valor ou tema | Cápsula selada em |
 |---|---|---|---|
 | Mosteiro da Sexta-feira (início) | Caps. 1 e 2 | A ética protestante (Weber) | 1905 |
-| Universidade de Helsinque | Prólogo, de Torvalds | A Lei de Linus | 1991 |
+| Universidade de Helsinque | Prefácio, de Torvalds | A Lei de Linus | 1991 |
 | Campus do MIT | Cap. 1 | Paixão | 1961 |
 | Jardins do Tempo Livre | Cap. 2 | Liberdade | 1748 |
 | Vale do Silício | Cap. 3 | Valor social | 1998 |
@@ -46,12 +46,12 @@ O sétimo valor do livro é a criatividade, e a ética hacker é de compartilhar
 Como funciona, sem servidor:
 
 1. O botão **Compartilhar no mural**, no altar, abre o formulário de issue do repositório ([`.github/ISSUE_TEMPLATE/ideia.yml`](.github/ISSUE_TEMPLATE/ideia.yml)) já preenchido com o que o jogador escreveu. Ele revisa e envia pelo GitHub.
-2. A Action [`mural.yml`](.github/workflows/mural.yml) roda a cada issue aberta, editada, fechada ou rotulada. Ela chama [`scripts/gerar-mural.mjs`](scripts/gerar-mural.mjs), que lê as issues abertas com o rótulo `ideia`, limpa e limita o texto e grava [`data/mural.json`](data/mural.json).
+2. A Action [`mural.yml`](.github/workflows/mural.yml) roda a cada issue aberta, editada, fechada ou rotulada. Ela chama [`scripts/gerar-mural.mjs`](scripts/gerar-mural.mjs), que lê as issues abertas com os rótulos `ideia` **e** `aprovada`, limpa e limita o texto e grava [`data/mural.json`](data/mural.json).
 3. `mural.html` lê o JSON (primeiro do `raw.githubusercontent.com`, para não esperar o Pages reconstruir, e depois a cópia local) e mostra tudo como texto puro, nunca como HTML.
 
-Moderação: **fechar a issue** ou pôr o rótulo **`oculta`** tira a ideia do mural na próxima execução da Action. Reabrir ou tirar o rótulo traz de volta.
+Moderação **prévia**: o formulário põe só o rótulo `ideia`, e nada aparece no mural até o dono do repositório aprovar. Para aprovar, abra a issue e adicione o rótulo **`aprovada`** (barra lateral, *Labels*); a Action roda sozinha e a ideia entra no mural. Só quem tem acesso de triagem ao repositório consegue pôr rótulo, então quem envia não consegue se autoaprovar. Para tirar do mural depois: remova `aprovada`, ponha **`oculta`** ou feche a issue. Se o autor editar uma ideia já aprovada, a Action remove `aprovada` e ela volta para a fila.
 
-Limites conhecidos: publicar exige conta no GitHub, e o usuário de quem publica fica visível. A ideia leva alguns minutos para aparecer (Action mais o cache de uns 5 minutos do `raw.githubusercontent.com`). A cápsula pessoal continua só no navegador. Só vai para o mural o que o jogador enviar.
+Limites conhecidos: publicar exige conta no GitHub, e o usuário de quem publica fica visível. Depois de aprovada, a ideia leva alguns minutos para aparecer (Action mais o cache de uns 5 minutos do `raw.githubusercontent.com`). A cápsula pessoal continua só no navegador. Só vai para o mural o que o jogador enviar.
 
 ## Identidade visual
 
@@ -79,7 +79,7 @@ Abra `index.html` direto no navegador (funciona em `file://`) ou sirva a pasta:
 python3 -m http.server 8000
 ```
 
-Controles: setas ou WASD para andar, Shift para correr, E ou Espaço para interagir, 1 a 3 para responder, M para o mapa, J para o álbum, H para a ajuda e Esc para fechar. No celular aparecem um direcional virtual e um botão A.
+Controles: setas ou WASD para andar, Shift para correr, E ou Espaço para interagir, 1 a 3 para responder, M para o mapa, J para o álbum, H para a ajuda e Esc para fechar. No celular aparecem um direcional virtual, o botão A (interagir) e o botão B, que liga e desliga a corrida.
 
 ## Regras de conteúdo
 

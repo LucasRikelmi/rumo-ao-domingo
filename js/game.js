@@ -13,7 +13,7 @@
   const cv = $('screen'), ctx = cv.getContext('2d', { alpha: false });
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  let world = null, VW = 320, VH = 240, curRegion = -1, target = null, cut = null, saveAcc = 0, touchMode = false, ambient = 'mosteiro', lastErr = null;
+  let world = null, VW = 320, VH = 240, curRegion = -1, target = null, cut = null, saveAcc = 0, touchMode = false, touchRun = false, ambient = 'mosteiro', lastErr = null;
   const cam = { x: 0, y: 0 }, keys = new Set(), stickV = { x: 0, y: 0 }, parts = [], bursts = [], tint = { r: 0, g: 0, b: 0, a: 0 };
   G.year = new Date().getFullYear();
   G.t = 0;
@@ -53,6 +53,7 @@
     bindInput();
     resize();
     addEventListener('resize', resize);
+    if (window.visualViewport) visualViewport.addEventListener('resize', resize);
     const fromHot = hot && hot.v === 1 ? sanitize(hot) : null;
     const saved = fromHot || load();
     G.hasSave = !!(saved && (saved.opened.length || saved.talked.length || saved.seen.length > 1 || saved.own));
@@ -154,6 +155,11 @@
     stick.addEventListener('pointerup', end);
     stick.addEventListener('pointercancel', end);
     $('btn-a').addEventListener('pointerdown', (e) => { e.preventDefault(); A.unlock(); action(); });
+    // no toque não existe Shift: B liga e desliga a corrida (alternar é mais fácil que segurar com o polegar)
+    const bRun = $('btn-b');
+    const setRun = (on) => { touchRun = on; bRun.setAttribute('aria-pressed', on ? 'true' : 'false'); };
+    bRun.addEventListener('pointerdown', (e) => { e.preventDefault(); A.unlock(); setRun(!touchRun); });
+    bRun.addEventListener('click', (e) => { if (e.detail === 0) setRun(!touchRun); });
     const enableTouch = () => { if (touchMode) return; touchMode = true; document.body.classList.add('touch'); };
     if (matchMedia('(pointer: coarse)').matches) enableTouch();
     addEventListener('touchstart', enableTouch, { passive: true });
@@ -318,7 +324,7 @@
     if (Math.abs(ix) > 0.3) want.push(ix < 0 ? 'left' : 'right');
     if (Math.abs(iy) > 0.3) want.push(iy < 0 ? 'up' : 'down');
     if (want.length && !want.includes(p.dir)) p.dir = Math.abs(ix) > Math.abs(iy) ? want[0] : want[want.length - 1];
-    const run = keys.has('run'), sp = (run ? 128 : 84) * dt;
+    const run = keys.has('run') || touchRun, sp = (run ? 128 : 84) * dt;
     step(ix * sp, iy * sp);
     p.moving = true;
     p.anim += dt * (run ? 1.6 : 1);
@@ -365,13 +371,21 @@
     cam.y = wh * (0.5 + 0.4 * Math.sin(t * 1.37 + 1));
     clampCam();
   }
+  // A escala é um número inteiro de pixels FÍSICOS por pixel do jogo. Em celular o devicePixelRatio
+  // costuma ser fracionário (2,625; 2,75...): com escala inteira só em pixels CSS, cada pixel do jogo
+  // virava 5 ou 6 pixels da tela, e as colunas largas e estreitas "andavam" junto com a câmera (tremor).
+  let lastSize = '';
   function resize() {
-    const vw = Math.max(1, innerWidth), vh = Math.max(1, innerHeight), want = vw >= vh ? 26 : 14;
-    let s = Math.max(1, Math.round(vw / (want * 16)));
-    while (s > 1 && vh / s < 11 * 16) s--;
-    VW = Math.ceil(vw / s); VH = Math.ceil(vh / s);
+    const dpr = window.devicePixelRatio || 1, vw = Math.max(1, innerWidth), vh = Math.max(1, innerHeight);
+    const size = vw + 'x' + vh + '@' + dpr;
+    if (size === lastSize) return;
+    lastSize = size;
+    const pw = Math.round(vw * dpr), ph = Math.round(vh * dpr), want = vw >= vh ? 26 : 14;
+    let s = Math.max(1, Math.round(pw / (want * 16)));
+    while (s > 1 && ph / s < 11 * 16) s--;
+    VW = Math.ceil(pw / s); VH = Math.ceil(ph / s);
     cv.width = VW; cv.height = VH;
-    cv.style.width = VW * s + 'px'; cv.style.height = VH * s + 'px';
+    cv.style.width = (VW * s) / dpr + 'px'; cv.style.height = (VH * s) / dpr + 'px';
     ctx.imageSmoothingEnabled = false;
     if (world) clampCam();
   }
@@ -459,8 +473,23 @@
   /* ------------------------------------------------------------ desenho */
   const PLAYER = { kind: 'player' };
   const footY = (e) => (e.kind === 'player' ? G.player.y : e.kind === 'frag' ? e.ty * 16 + 4 : e.ty * 16 + 15);
+  // Câmera em pixel inteiro presa ao pixel inteiro do jogador. Antes, câmera e jogador eram
+  // arredondados cada um por conta própria; com a câmera atrasada uma fração de pixel, o jogador
+  // pulava 1 px para a frente e para trás na tela a cada passo. Agora o atraso (cam - jogador) é
+  // arredondado com histerese, e o mundo anda exatamente junto com o pixel do jogador.
+  const lag = { x: 0, y: 0 };
+  const lagRound = (k, v) => { if (Math.abs(v - lag[k]) > 0.75) lag[k] = Math.round(v); return lag[k]; };
+  function camPx() {
+    const ww = world.W * 16, wh = world.H * 16;
+    if (G.state === 'title') return [Math.round(cam.x), Math.round(cam.y)];
+    const px = Math.round(G.player.x), py = Math.round(G.player.y);
+    let cx = px + lagRound('x', cam.x - G.player.x), cy = py + lagRound('y', cam.y - G.player.y);
+    cx = VW >= ww ? Math.round((ww - VW) / 2) : Math.max(0, Math.min(ww - VW, cx));
+    cy = VH >= wh ? Math.round((wh - VH) / 2) : Math.max(0, Math.min(wh - VH, cy));
+    return [cx, cy];
+  }
   function render() {
-    const cx = Math.round(cam.x), cy = Math.round(cam.y), ww = world.W * 16, wh = world.H * 16;
+    const [cx, cy] = camPx(), ww = world.W * 16, wh = world.H * 16;
     ctx.imageSmoothingEnabled = false;
     ctx.fillStyle = '#0e1018';
     ctx.fillRect(0, 0, VW, VH);

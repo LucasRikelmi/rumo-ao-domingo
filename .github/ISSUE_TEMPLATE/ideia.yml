@@ -8,7 +8,7 @@ body:
       value: |
         Este formulário publica a sua ideia no **mural do Rumo ao Domingo** (https://lucasrikelmi.github.io/rumo-ao-domingo/mural.html).
         O mural é público e mostra o seu usuário do GitHub junto com a ideia. **Não coloque dados pessoais** (telefone, e-mail, endereço).
-        Ideias ofensivas ou spam são removidas.
+        A ideia **só aparece no mural depois de aprovada** por quem mantém o jogo. Ideias ofensivas ou spam não são aprovadas.
   - type: input
     id: nome
     attributes:

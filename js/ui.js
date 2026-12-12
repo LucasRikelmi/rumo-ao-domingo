@@ -164,7 +164,7 @@
     $('t-new').hidden = !hasSave;
     setTimeout(() => $('t-start').focus({ preventScroll: true }), 60);
   };
-  ui.hideTitle = function () { $('title').hidden = true; $('hud').hidden = false; };
+  ui.hideTitle = function () { $('title').hidden = true; $('hud').hidden = false; $('game').focus({ preventScroll: true }); };
   ui.fatal = function (msg) {
     $('t-start').disabled = true;
     $('t-start').textContent = 'Erro';
@@ -479,7 +479,7 @@
     }
     // mural: compartilhar a ideia como issue pública (só para quem zerou)
     const mu = el('div', 'mural-box');
-    mu.append(el('h3', null, 'Mural de ideias'), el('p', null, 'Quer que outras pessoas vejam a sua ideia? O botão abre um formulário no GitHub já preenchido. Para publicar é preciso conta no GitHub, e o seu usuário aparece no mural.'));
+    mu.append(el('h3', null, 'Mural de ideias'), el('p', null, 'Quer que outras pessoas vejam a sua ideia? O botão abre um formulário no GitHub já preenchido. Para publicar é preciso conta no GitHub, e o seu usuário aparece no mural. A ideia entra depois de passar por moderação.'));
     const mrow = el('div', 'row');
     const share = el('a', 'btn small', 'Compartilhar no mural');
     share.href = ui.muralUrl(own); share.target = '_blank'; share.rel = 'noopener noreferrer';

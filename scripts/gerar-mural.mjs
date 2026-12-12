@@ -1,6 +1,8 @@
 // Gera data/mural.json a partir das issues abertas com o rótulo "ideia".
 // Roda na Action .github/workflows/mural.yml. Node 20+, sem dependências.
-// Esconde: issues fechadas, pull requests e issues com o rótulo "oculta".
+// Moderação prévia: só entram issues que também têm o rótulo "aprovada"
+// (só quem tem acesso de triagem ao repositório consegue pôr rótulo).
+// Esconde: issues fechadas, pull requests, sem "aprovada" ou com "oculta".
 import { writeFileSync, readFileSync } from 'node:fs';
 
 const repo = process.env.GITHUB_REPOSITORY;
@@ -42,7 +44,8 @@ for (let n = 1; n <= 50; n++) {
   const lote = await pagina(n);
   for (const is of lote) {
     if (is.pull_request) continue;
-    if ((is.labels || []).some((l) => l.name === 'oculta')) continue;
+    const rotulos = (is.labels || []).map((l) => l.name);
+    if (!rotulos.includes('aprovada') || rotulos.includes('oculta')) continue;
     const c = campos(is.body);
     const ideia = limpa(c.ideia, LIM.ideia);
     if (!ideia) continue;

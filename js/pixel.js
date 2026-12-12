@@ -668,6 +668,73 @@
     return '#3a3530';
   });
 
+  /* ---------------- marcos próprios de Rumo ao Domingo ---------------- */
+  // torre do relógio do Mosteiro: o relógio que, para Himanen, saiu do mosteiro para o mundo
+  def('clocktower', 3, 5, (b) => {
+    const S = C('#a9a396'), SD = C('#7f7a6e'), SL = C('#cfc9bb'), R1 = C('#4a4f5c'), R2 = C('#6a7080'), R3 = C('#353943'), DK = C('#1e1b18');
+    const F = C('#f1ead6'), FR = C('#2e2925'), BR = C('#c9a15a'), BR2 = C('#8f6f34');
+    for (let y = 22; y < 80; y++) for (let x = 8; x < 40; x++) {
+      const ry = (y - 22) % 6, row = ((y - 22) / 6 | 0) & 1;
+      let c = S;
+      if (ry === 5) c = SD; else if ((x + row * 6) % 12 === 11) c = SD; else if (ry === 0) c = SL;
+      if (x < 10) c = SL; if (x > 37) c = SD;
+      b.set(x, y, c);
+    }
+    for (let y = 0; y < 23; y++) { const half = Math.round((y / 22) * 21); for (let x = 24 - half; x < 24 + half; x++) b.set(x, y, x < 24 ? (y % 4 === 0 ? R3 : R2) : (y % 4 === 0 ? R3 : R1)); }
+    b.rect(5, 21, 38, 2, SD);
+    b.rect(23, 0, 2, 2, BR);
+    ell(24, 36, 9.5, 9.5, (x, y, nx, ny) => b.set(x, y, nx * nx + ny * ny > 0.72 ? FR : F));
+    for (let k = 0; k < 12; k++) { const a = (k / 12) * Math.PI * 2; b.set(Math.round(24 + Math.sin(a) * 6.5), Math.round(36 - Math.cos(a) * 6.5), FR); }
+    line(b, 24, 36, 24, 30, FR);                  // ponteiro dos minutos no 12
+    line(b, 24, 36, 27, 39, C('#b5332a'));        // ponteiro das horas no 5: fim da tarde de sexta
+    b.set(24, 36, BR2);
+    b.rect(18, 50, 12, 13, DK); b.rect(19, 49, 10, 1, DK); b.rect(21, 48, 6, 1, DK);
+    ell(24, 57, 4, 4.5, (x, y, nx, ny) => { if (ny > -0.2) b.set(x, y, ny < 0.2 ? BR : BR2); else b.set(x, y, BR); });
+    b.rect(19, 68, 10, 12, DK); b.rect(20, 67, 8, 1, DK); b.rect(21, 66, 6, 1, DK); b.set(26, 74, BR);
+    return '#1c1a17';
+  }, { shadow: [24, 79, 18, 3] });
+
+  // PDP-1 do MIT: gabinete com painel de luzes e a tela redonda onde rodava Spacewar!
+  def('pdp1', 2, 2, (b) => {
+    const G1 = C('#9aa7b4'), G2 = C('#6f7b88'), GL = C('#c6d0da'), PN = C('#2b3340'), Y = C('#ffd86b'), RD = C('#ff6b5a'), SC = C('#0b1a10'), PH = C('#7dff9a');
+    b.rect(1, 3, 17, 29, G1); b.rect(1, 3, 17, 1, GL); b.rect(17, 3, 1, 29, G2);
+    b.rect(3, 7, 13, 10, PN);
+    for (let y = 8; y < 16; y += 2) for (let x = 4; x < 15; x += 2) b.set(x, y, px.hash(x, y, 61) > 0.5 ? Y : px.hash(x, y, 62) > 0.7 ? RD : C('#4a5566'));
+    for (let x = 4; x < 15; x += 2) b.rect(x, 20, 1, 3, C('#e9edf2'));
+    b.rect(3, 25, 13, 1, G2);
+    b.rect(20, 10, 11, 22, G2); b.rect(20, 10, 11, 1, GL);
+    ell(25.5, 16, 5, 5, (x, y, nx, ny) => b.set(x, y, nx * nx + ny * ny > 0.75 ? C('#20262e') : SC));
+    b.set(24, 15, PH); b.set(25, 15, PH); b.set(26, 16, PH); b.set(27, 17, C('#3fbf5f')); b.set(23, 18, C('#3fbf5f'));
+    return '#161b22';
+  }, { glow: [25, 16, 20, '125,255,154'], shadow: [16, 31, 15, 2] });
+
+  // antena da rádio livre: treliça com luz vermelha no topo
+  def('antenna', 1, 3, (b) => {
+    const M = C('#9aa2aa'), MD = C('#6c747c'), RD = C('#ff4a3a');
+    line(b, 2, 47, 7, 3, MD); line(b, 13, 47, 8, 3, M);
+    for (let y = 44, k = 0; y > 6; y -= 5, k++) {
+      const half = Math.round(((y - 3) / 44) * 5.5);
+      if (k % 2) line(b, 8 - half, y, 7 + half, y - 5, M); else line(b, 7 + half, y, 8 - half, y - 5, MD);
+      b.rect(8 - half, y, half * 2, 1, MD);
+    }
+    b.rect(7, 0, 2, 3, RD); b.set(7, 0, C('#ffd0c8'));
+    return '#202428';
+  }, { glow: [8, 1, 14, '255,80,60'], shadow: [8, 47, 6, 1.4] });
+
+  // relógio do Longo Agora: pedestal de pedra, mostrador de bronze com mapa do céu
+  def('longclock', 2, 3, (b) => {
+    const S = C('#8d8a80'), SD = C('#66635b'), SL = C('#b2afa4'), BZ = C('#c9a15a'), BZ2 = C('#8f6f34'), BZL = C('#ead08f'), SKY = C('#16224a'), ST = C('#e8eeff');
+    b.rect(2, 36, 28, 12, S); b.rect(2, 36, 28, 1, SL); b.rect(29, 36, 1, 12, SD); b.rect(2, 47, 28, 1, SD);
+    b.rect(8, 8, 16, 28, BZ2); b.rect(8, 8, 2, 28, BZ); b.rect(23, 8, 1, 28, C('#6e5326'));
+    ell(16, 18, 10, 10, (x, y, nx, ny) => { const d = nx * nx + ny * ny; b.set(x, y, d > 0.8 ? BZ : d > 0.62 ? BZL : d > 0.5 ? BZ2 : SKY); });
+    [[13, 14], [18, 13], [20, 19], [12, 21], [16, 17], [15, 22], [19, 16]].forEach(([x, y]) => b.set(x, y, ST));
+    line(b, 16, 18, 16, 11, BZL);
+    b.rect(15, 1, 2, 7, BZ2); ell(16, 3, 2.5, 2.5, (x, y) => b.set(x, y, BZL));
+    for (let y = 29; y < 35; y++) b.set(16, y, BZL);
+    ell(16, 33, 2, 2, (x, y) => b.set(x, y, BZ));
+    return '#1e1a12';
+  }, { glow: [16, 18, 18, '255,210,120'], shadow: [16, 47, 15, 2] });
+
   def('lamp', 1, 1, (b) => {
     const I = C('#2f3138'), IL = C('#5a5d66'), Y = C('#ffe08a'), Y2 = C('#fff6d6');
     b.rect(7, 5, 2, 9, I); b.rect(6, 13, 4, 2, I); b.rect(5, 1, 6, 4, I); b.rect(6, 2, 4, 2, Y); b.set(6, 2, Y2); b.rect(4, 1, 8, 1, IL); b.set(7, 6, IL);

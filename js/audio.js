@@ -58,18 +58,20 @@
   A.deny = () => { if (!ok()) return; const t = now(); tone(196, t, 0.12, 'square', 0.035, sfx, 150); tone(147, t + 0.12, 0.2, 'square', 0.035, sfx, 110); };
 
   // temas por região: tônica MIDI, escala (semitons), andamento e timbre
+  // temas próprios de Rumo ao Domingo (chave = bioma). Mosteiro em modo dórico, lento, como cantochão;
+  // as regiões hackers vão ficando mais vivas; o Santuário do Domingo fecha em lídio, luminoso.
   const TH = {
-    web:    { root: 60, sc: [0, 2, 4, 7, 9], bpm: 100, lead: 'square', seed: 1 },
-    git:    { root: 62, sc: [0, 2, 3, 5, 7, 9, 10], bpm: 88, lead: 'triangle', seed: 2 },
-    c:      { root: 57, sc: [0, 2, 3, 5, 7, 8, 10], bpm: 76, lead: 'triangle', seed: 3 },
-    linux:  { root: 64, sc: [0, 2, 3, 7, 8], bpm: 72, lead: 'sine', seed: 4 },
-    rust:   { root: 62, sc: [0, 1, 4, 5, 7, 8, 10], bpm: 92, lead: 'square', seed: 5 },
-    python: { root: 67, sc: [0, 2, 4, 7, 9], bpm: 84, lead: 'sine', seed: 6 },
-    js:     { root: 65, sc: [0, 2, 4, 5, 7, 9, 11], bpm: 116, lead: 'square', seed: 7 },
-    docker: { root: 58, sc: [0, 2, 4, 7, 9], bpm: 96, lead: 'triangle', seed: 8 },
-    flash:  { root: 60, sc: [0, 2, 3, 5, 7, 8, 11], bpm: 68, lead: 'triangle', seed: 9 },
-    sql:    { root: 57, sc: [0, 2, 3, 5, 7, 9, 10], bpm: 80, lead: 'sine', seed: 10 },
-    ia:     { root: 65, sc: [0, 2, 4, 6, 7, 9, 11], bpm: 70, lead: 'sine', seed: 11 }
+    web:    { root: 50, sc: [0, 2, 3, 5, 7, 9, 10], bpm: 58, lead: 'sine', seed: 101 },     // Mosteiro
+    c:      { root: 52, sc: [0, 3, 5, 7, 10], bpm: 70, lead: 'triangle', seed: 102 },       // Minas (sobrevivência)
+    js:     { root: 64, sc: [0, 2, 4, 7, 9], bpm: 122, lead: 'square', seed: 103 },         // Paixão
+    python: { root: 62, sc: [0, 2, 4, 5, 7, 9, 11], bpm: 76, lead: 'sine', seed: 104 },     // Tempo livre
+    docker: { root: 60, sc: [0, 2, 4, 7, 9], bpm: 100, lead: 'triangle', seed: 105 },       // Dádiva
+    sql:    { root: 57, sc: [0, 2, 3, 5, 7, 9, 10], bpm: 84, lead: 'triangle', seed: 106 }, // Academia
+    linux:  { root: 59, sc: [0, 1, 3, 5, 7, 8, 10], bpm: 92, lead: 'square', seed: 107 },  // Rádio livre
+    git:    { root: 55, sc: [0, 2, 4, 7, 9], bpm: 60, lead: 'sine', seed: 108 },            // Longo agora
+    rust:   { root: 53, sc: [0, 2, 3, 5, 7, 8, 10], bpm: 104, lead: 'square', seed: 109 },  // Forja da rede
+    flash:  { root: 57, sc: [0, 2, 3, 5, 7, 8, 11], bpm: 64, lead: 'triangle', seed: 110 }, // Necrópole
+    ia:     { root: 65, sc: [0, 2, 4, 6, 7, 9, 11], bpm: 80, lead: 'sine', seed: 111 }      // Santuário do Domingo
   };
   const midi = (m) => 440 * Math.pow(2, (m - 69) / 12);
   function gen(th) {

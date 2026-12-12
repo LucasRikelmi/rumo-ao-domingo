@@ -30,3 +30,9 @@ pre { overflow-x: auto; padding: .8rem 1rem; background: rgba(127, 110, 80, .14)
 .prev li { margin-bottom: .4rem; }
 .rodape { padding-block: 2rem; color: var(--tinta2); font-size: .9rem; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+/* mural */
+.mural { list-style: none; padding: 0; display: grid; gap: 1.2rem; }
+.mural article { padding: .4rem 1.1rem .8rem; border-left: 6px solid #e8c547; background: rgba(127, 110, 80, .1); }
+.mural h2 { font-size: 1.15rem; margin: .8rem 0 .4rem; }
+.mural .ideia { white-space: pre-line; overflow-wrap: anywhere; }
+.mural .meta { color: var(--tinta2); font-size: .9rem; }

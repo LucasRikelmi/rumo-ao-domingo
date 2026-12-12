@@ -27,7 +27,7 @@
     G = game;
     document.querySelectorAll('[data-ico]').forEach((s) => s.appendChild(CT.px.icon(s.dataset.ico)));
     const emb = $('t-emblem');
-    if (emb) emb.appendChild(CT.px.capsule(false));
+    if (emb) emb.appendChild(sunEmblem());
     const hudBtn = (id, fn) => $(id).addEventListener('click', (e) => { e.currentTarget.blur(); fn(); });
     hudBtn('b-map', () => G.toggle('map'));
     hudBtn('b-album', () => G.toggle('album'));
@@ -45,6 +45,23 @@
     $('t-year').textContent = G.year;
     $('t-start').disabled = false;
   };
+
+  // sol nascendo sobre o horizonte, desenhado pixel a pixel (24 x 16)
+  function sunEmblem() {
+    const c = document.createElement('canvas'); c.width = 24; c.height = 16;
+    const g = c.getContext('2d');
+    const put = (x, y, col) => { g.fillStyle = col; g.fillRect(x, y, 1, 1); };
+    for (let y = 0; y < 16; y++) for (let x = 0; x < 24; x++) {
+      const dx = x - 11.5, dy = y - 12, d = Math.hypot(dx, dy);
+      if (y > 12) continue;
+      if (d < 5.2) put(x, y, d < 3 ? '#fff3c4' : '#ffcf6e');
+      else if (d < 9.5 && d > 6.6 && (Math.round(Math.atan2(dy, dx) * 8 / Math.PI) % 2 === 0)) put(x, y, '#ffb347');
+    }
+    g.fillStyle = '#c8f7b4'; g.fillRect(0, 13, 24, 1);
+    g.fillStyle = '#3d5a34'; g.fillRect(2, 15, 20, 1);
+    c.setAttribute('aria-hidden', 'true');
+    return c;
+  }
 
   // botão que pede um segundo clique para confirmar (sem confirm(), que é bloqueado em iframes)
   function armConfirm(btn, label, fn) {
@@ -77,6 +94,16 @@
     if (r) { $('hud-region').textContent = r.nome; $('hud-tech').textContent = r.tech + ' · ' + r.ano; }
     $('hud-caps').textContent = G.save.opened.length + '/' + D.regioes.length;
     $('hud-frags').textContent = G.save.frags.length + '/' + G.fragTotal;
+    // dia da semana: sexta (0-4 cápsulas), sábado (5-10), domingo (todas)
+    const n = G.save.opened.length, tot = D.regioes.length;
+    const dia = G.save.done || n >= tot ? 'Domingo' : n >= 5 ? 'Sábado' : 'Sexta-feira';
+    const box = $('hud-day');
+    if (box) {
+      box.textContent = '';
+      box.appendChild(el('span', null, dia));
+      for (let k = 0; k < tot; k++) box.appendChild(el('i', k < n ? 'on' : null));
+      box.setAttribute('aria-label', dia + ': ' + n + ' de ' + tot + ' cápsulas abertas');
+    }
   };
   ui.setSound = function (mode) {
     const s = $('b-sound-ico');
@@ -414,6 +441,17 @@
       letter.appendChild(el('p', 'fine', 'Aberta em ' + fmtFull(own.aberta) + '. Hora de conferir as previsões com o presente.'));
       view.appendChild(letter);
     }
+    // mural: compartilhar a ideia como issue pública (só para quem zerou)
+    const mu = el('div', 'mural-box');
+    mu.append(el('h3', null, 'Mural de ideias'), el('p', null, 'Quer que outras pessoas vejam a sua ideia? O botão abre um formulário no GitHub já preenchido. Para publicar é preciso conta no GitHub, e o seu usuário aparece no mural.'));
+    const mrow = el('div', 'row');
+    const share = el('a', 'btn small', 'Compartilhar no mural');
+    share.href = ui.muralUrl(own); share.target = '_blank'; share.rel = 'noopener noreferrer';
+    const ver = el('a', 'btn small ghost', 'Ver o mural');
+    ver.href = D.mural.pagina; ver.target = '_blank'; ver.rel = 'noopener';
+    mrow.append(share, ver);
+    mu.appendChild(mrow);
+    view.appendChild(mu);
     const row = el('div', 'row');
     const cp = el('button', 'btn small', 'Copiar como JSON');
     cp.type = 'button';
@@ -424,6 +462,16 @@
     row.append(cp, del);
     view.appendChild(row);
   }
+  // URL de issue já preenchida (campos do formulário .github/ISSUE_TEMPLATE/ideia.yml)
+  ui.muralUrl = function (own) {
+    const M = D.mural, q = new URLSearchParams();
+    q.set('template', M.template);
+    q.set('title', '[Ideia] ' + own.msg.split('\n')[0].slice(0, 60));
+    if (own.nome) q.set('nome', own.nome);
+    q.set('ideia', own.msg);
+    if (own.prev && own.prev.length) q.set('previsoes', own.prev.join('\n'));
+    return 'https://github.com/' + M.repo + '/issues/new?' + q.toString();
+  };
   function onSeal(e) {
     e.preventDefault();
     const msgEl = $('own-msg'), msg = msgEl.value.trim();

@@ -192,7 +192,10 @@
     if (e.kind === 'npc') { if (e.role === 'guardiao') talkGuardian(e); else say(e.falas.map((t) => ({ name: e.nome, text: t }))); }
     else if (e.kind === 'sign') say([{ name: e.titulo, text: e.texto }]);
     else if (e.kind === 'capsule') useCapsule(e);
-    else if (e.kind === 'altar') { A.select(); G.open('seal'); }
+    else if (e.kind === 'altar') {
+      if (!G.save.done) { A.deny(); say(D.textos.altarApagado.map((t) => ({ name: D.textos.altar, text: t }))); }
+      else { A.select(); G.open('seal'); }
+    }
   }
   function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function talkGuardian(e) {
@@ -440,7 +443,7 @@
     target = G.state === 'play' ? findTarget() : null;
     promptFor(target);
     if (G.state === 'play') pickFrags();
-    updTint(dt); updParticles(dt); updBursts(dt);
+    updTint(dt); updWeek(dt); updParticles(dt); updBursts(dt);
     if (G.state !== 'title') { saveAcc += dt; if (saveAcc > 8) { saveAcc = 0; G.persist(); } }
   }
   let last = 0;
@@ -463,7 +466,6 @@
     const sx = Math.max(0, cx), sy = Math.max(0, cy), sw = Math.min(ww - sx, VW - (sx - cx)), sh = Math.min(wh - sy, VH - (sy - cy));
     if (sw > 0 && sh > 0) ctx.drawImage(world.canvas, sx, sy, sw, sh, sx - cx, sy - cy, sw, sh);
     waterFx(cx, cy);
-    fountainFx(cx, cy);
     const list = [];
     for (const e of world.dyn) {
       const x = e.tx * 16 - cx, y = e.ty * 16 - cy;
@@ -475,6 +477,7 @@
     list.sort((a, b) => footY(a) - footY(b));
     for (const e of list) drawEnt(e, cx, cy);
     drawTint();
+    drawWeek();
     drawGlows(cx, cy);
     drawParticles(cx, cy);
     drawBursts(cx, cy);
@@ -539,6 +542,29 @@
       const t = (G.t * 1.1 + k / 10) % 1, a = k * 0.63;
       ctx.fillRect(Math.round(fx + Math.cos(a) * t * 13), Math.round(fy - 3 + t * t * 20 - (1 - t) * 3), 1, 1);
     }
+  }
+  /* da sexta ao domingo: o mundo começa cinzento e esquenta a cada cápsula aberta */
+  let weekP = -1;
+  G.weekTarget = () => (G.save.done ? 1 : G.save.opened.length / D.regioes.length);
+  function updWeek(dt) {
+    const t = G.weekTarget();
+    if (weekP < 0) weekP = t;
+    weekP += (t - weekP) * Math.min(1, dt * (reduced ? 10 : 0.9));
+  }
+  function drawWeek() {
+    const p = Math.max(0, weekP);
+    ctx.save();
+    if (p < 0.98) {
+      ctx.globalCompositeOperation = 'saturation'; ctx.globalAlpha = 0.62 * (1 - p);
+      ctx.fillStyle = '#808080'; ctx.fillRect(0, 0, VW, VH);
+      ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = 0.28 * (1 - p);
+      ctx.fillStyle = '#8f9ab4'; ctx.fillRect(0, 0, VW, VH);
+    }
+    if (p > 0.02) {
+      ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = 0.5 * p;
+      ctx.fillStyle = '#ffb347'; ctx.fillRect(0, 0, VW, VH);
+    }
+    ctx.restore();
   }
   function drawTint() {
     if (tint.a < 0.01) return;

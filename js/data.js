@@ -39,13 +39,22 @@
     heroi: {
       nome: 'Aprendiz',
       pele: PELE.b, cabelo: '#3b2417', penteado: 'curto',
-      chapeu: 'explorador', corChapeu: '#e3cf9a',
-      roupa: '#3466b8', calca: '#6b5a3e', cachecol: '#ec6a2c', mochila: true
+      chapeu: 'capuz', corChapeu: '#2f3a2a',
+      roupa: '#2f3a2a', calca: '#22252b', cachecol: '#ffb347', mochila: true
+    },
+
+    // mural de ideias: issues com o rótulo "ideia", consolidadas em data/mural.json por uma Action
+    mural: {
+      repo: 'LucasRikelmi/rumo-ao-domingo',
+      template: 'ideia.yml',
+      json: ['https://raw.githubusercontent.com/LucasRikelmi/rumo-ao-domingo/main/data/mural.json', 'data/mural.json'],
+      pagina: 'mural.html'
     },
 
     textos: {
       fim1: 'As onze cápsulas foram abertas. Do Mosteiro da Sexta-feira ao Santuário do Domingo, cada tese do livro de 2001 foi conferida com o presente.',
-      fim2: 'Falta uma contribuição: a sua. O Altar do Sétimo Dia, no Santuário do Domingo, guarda o que você quer criar e dar ao mundo.',
+      fim2: 'Falta uma contribuição: a sua. O Altar do Sétimo Dia, no Santuário do Domingo, acendeu. Deixe lá o que você quer criar e, se quiser, compartilhe no mural com quem também chegou ao domingo.',
+      altarApagado: ['O altar está apagado. Ele só acende no domingo, depois que as onze cápsulas forem abertas.'],
       altar: 'Altar do Sétimo Dia',
       vazia: 'Ainda vazia. Deixe a sua contribuição no Altar do Sétimo Dia, no Santuário do Domingo.',
       reset: 'O mundo voltou ao começo. Todas as cápsulas estão lacradas de novo.'

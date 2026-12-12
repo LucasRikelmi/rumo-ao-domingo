@@ -133,7 +133,7 @@
     const STAMP = {
       web(cx, cy) {
         ellipse(cx + 0.5, cy + 0.5, 9, 8.5, (x, y) => setG(x, y, GT.STONE));
-        addObj('fountain', cx - 1, cy - 1, 0, true);
+        addObj('clocktower', cx - 1, cy - 4, 0, true); // no lugar da fonte: o relógio do Mosteiro
         addObj('castle', cx - 6, cy - 19, 0, true);
         rect(cx - 3, cy - 13, cx + 2, cy - 9, (x, y) => setG(x, y, GT.STONE));
         [[-14, -6, 0], [10, -6, 1], [-14, 4, 2], [10, 4, 3]].forEach(([dx, dy, v]) => addObj('house', cx + dx, cy + dy, v, true));
@@ -147,6 +147,7 @@
         ellipse(cx + 0.5, cy + 0.5, 7.2, 8.4, (x, y, d) => { if (d >= 0.5) setG(x, y, GT.WATER); else resv[I(x, y)] = 1; });
         brush([[cx, cy - 8], [cx + 1, cy - 14], [cx + 3, cy - 20]], 1.0, (x, y) => setG(x, y, GT.WATER));
         brush([[cx, cy + 8], [cx - 3, cy + 12], [cx - 8, cy + 15]], 1.0, (x, y) => setG(x, y, GT.WATER));
+        addObj('longclock', cx - 3, cy - 4, 0, true); // o relógio do Longo Agora, na ilha
       },
       c(cx, cy) {
         rect(cx - 10, cy - 8, cx + 10, cy - 4, (x, y) => {
@@ -161,6 +162,7 @@
       linux(cx, cy) {
         ellipse(cx + 7.5, cy + 5.5, 4.6, 3.1, (x, y) => setG(x, y, GT.ICE));
         addObj('cabin', cx - 8, cy - 6, 0, true);
+        addObj('antenna', cx - 4, cy - 9, 0, true); // a antena da rádio livre
       },
       rust(cx, cy) {
         addObj('forge', cx + 5, cy - 5, 0, true);
@@ -177,6 +179,7 @@
         addObj('lantern', cx + 3, cy + 3, 0, true);
       },
       js(cx, cy) {
+        addObj('pdp1', cx - 12, cy - 4, 0, true); // o PDP-1 dos hackers do MIT
         // o event loop: um caminho em círculo
         ellipse(cx + 0.5, cy + 0.5, 7.4, 7.4, (x, y, d) => { if (d > 0.55) setG(x, y, GT.PATH); else resv[I(x, y)] = 1; });
         // Poço do Callback Hell: degraus concêntricos, cada um mais fundo

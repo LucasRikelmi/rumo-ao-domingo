@@ -1,7 +1,7 @@
-/* VOICE   ocasião: jogo de aventura nostálgico, bem-humorado, com conteúdo de verdade
-   IDEA    o kit de uma arquivista: um mundo 16-bit e os papéis que saem de cada cápsula do tempo
-   PICTURE o mundo em pixel art, vivo, ocupa a tela inteira; cada cápsula abre como um dossiê lacrado com cera
-   COLOUR  o mundo manda; interface em papel #f3e4bf, tinta #2a1a0f, cera #b5332a, metal oxidado #2f7a73
+/* VOICE   jogo de aventura sobre um livro de 2001: sério no conteúdo, leve no tom
+   IDEA    da sexta-feira ao domingo: o mundo começa cinzento e ganha luz a cada valor conquistado;
+           a interface é um terminal de fósforo, e cada cápsula sai como impressão em formulário contínuo
+   COLOUR  terminal #0f140d com fósforo verde #c8f7b4 e âmbar #ffb347; impressão em papel zebrado verde-claro
    TYPE    Press Start 2P para rótulos e títulos, VT323 para leitura (ambas OFL, servidas localmente)
    LAYOUT  canvas em tela cheia; HUD nos cantos; diálogo embaixo; documentos centralizados, tela cheia no celular */
 
@@ -10,12 +10,14 @@
 
 :root {
   color-scheme: dark;
-  --paper: #f3e4bf; --paper2: #e3cd98; --paper3: #d1b77c; --sheet: #fbf3dd;
-  --ink: #2a1a0f; --ink2: #6a4c30;
-  --wax: #b5332a; --wax2: #7e1f19;
-  --oxide: #2f7a73; --oxide2: #1d4f4a;
+  --paper: #10150e; --paper2: #070a06; --paper3: #3d5a34; --sheet: #141c11;
+  --ink: #c8f7b4; --ink2: #8fc47c;
+  --wax: #ffb347; --wax2: #b8721c;
+  --oxide: #7fe0c8; --oxide2: #ffcf6e;
   --ok: #2f7a3a; --meh: #a8721c;
-  --night: #0e1018;
+  --night: #070a06;
+  --glow: 0 0 6px rgba(160, 255, 140, .35);
+  --scan: repeating-linear-gradient(0deg, rgba(0, 0, 0, .22) 0 1px, transparent 1px 3px);
   --pixel: 'Press Start 2P', ui-monospace, Menlo, Consolas, monospace;
   --read: 'VT323', ui-monospace, Menlo, Consolas, monospace;
 }
@@ -243,3 +245,97 @@ button:disabled { cursor: progress; opacity: .8; }
 .own-letter h3 { margin: 6px 0; font: 10px/1.4 var(--pixel); color: var(--oxide2); }
 .own-letter p, .own-letter li { font-size: 23px; line-height: 1.1; white-space: pre-wrap; overflow-wrap: anywhere; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+
+/* ================================================================
+   Rumo ao Domingo · identidade própria
+   terminal de fósforo (HUD, diálogo, botões, folhas) e impressão
+   em formulário contínuo (cápsula), no lugar do papel e da cera
+   ================================================================ */
+.paper, .tag, .btn, .x { background-image: var(--scan); text-shadow: var(--glow); }
+.paper { border-color: var(--paper3); box-shadow: inset 0 0 0 2px #000, inset 0 0 24px rgba(120, 255, 120, .06), 0 4px 0 rgba(0, 0, 0, .55); }
+.tag { border-color: var(--paper3); box-shadow: 0 3px 0 rgba(0, 0, 0, .5); }
+.btn { border-color: var(--ink2); box-shadow: 0 3px 0 rgba(0, 0, 0, .5); }
+.btn:hover { background-color: #1d2a18; }
+.btn:active { box-shadow: 0 1px 0 rgba(0, 0, 0, .5); }
+.btn.warn { background-color: var(--wax); color: #1a1205; text-shadow: none; }
+.btn.ghost-dark { background-color: rgba(7, 10, 6, .7); color: var(--ink); border-color: var(--ink2); }
+.x { background-color: var(--paper); color: var(--ink); border-color: var(--ink2); }
+.hud-place strong { color: var(--oxide2); }
+.hud-place span { color: var(--ink2); }
+.hud-day { display: flex; align-items: center; gap: 8px; padding: 5px 10px; font: 10px/1 var(--pixel); color: var(--oxide2); }
+.hud-day i { display: inline-block; width: 7px; height: 7px; background: var(--paper3); }
+.hud-day i.on { background: var(--oxide2); box-shadow: 0 0 6px var(--oxide2); }
+
+/* diálogo como janela de terminal */
+#dialog { padding: 44px 22px 20px; }
+.dlg-name { top: 0; left: 0; right: 0; padding: 8px 12px; background: #1b2616; color: var(--oxide2); border: 0; border-bottom: 2px solid var(--paper3); font: 9px/1 var(--pixel); }
+.dlg-name::before { content: '\25CF \25CF \25CF  '; color: var(--paper3); letter-spacing: 2px; }
+.dlg-name:empty::after { content: 'sistema'; }
+.dlg-text::before { content: '> '; color: var(--wax); }
+.choice { background: #0c110a; color: var(--ink); border-color: var(--paper3); }
+.choice b { background: var(--ink2); color: #0c110a; text-shadow: none; }
+.choice.sel { background: #1b2616; border-color: var(--ink); box-shadow: inset 5px 0 0 var(--wax); }
+.dlg-next { width: 12px; height: 20px; border: 0; background: var(--ink); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* toque */
+#knob { background: var(--paper); border-color: var(--ink2); }
+#btn-a { background: #22301c; color: var(--ink); border-color: var(--ink2); }
+#btn-a.live { background: var(--wax); color: #1a1205; }
+
+/* título: monitor de fósforo com sol nascendo */
+#title { background: radial-gradient(ellipse at center, rgba(7, 10, 6, .35), rgba(7, 10, 6, .86)), var(--scan); }
+.emblem canvas { width: 96px; height: 64px; filter: drop-shadow(0 0 12px rgba(255, 190, 90, .55)); }
+.title-card h1 { color: var(--ink); text-shadow: 0 0 14px rgba(150, 255, 130, .55), 0 5px 0 #000, 5px 0 0 #000, -5px 0 0 #000, 0 -5px 0 #000; }
+.title-card h1::after { content: '_'; color: var(--wax); animation: blink 1s steps(1) infinite; }
+.title-sub { color: #e6f5dc; }
+.title-sub cite { color: var(--oxide2); }
+.title-keys { color: var(--ink2); }
+.title-keys a { color: var(--oxide2); }
+
+/* modais e folhas: terminal */
+.sheet-head h2 { color: var(--oxide2); }
+.help-grid h3, #seal-form label, #seal-form legend, .own-letter h3, .countdown { color: var(--oxide2); }
+#seal-form input, #seal-form textarea, #seal-form select { background: #0a0f08; color: var(--ink); border-color: var(--paper3); }
+.own-letter { background: #0c110a; border-color: var(--paper3); }
+.card { background: #0f150c; border-color: var(--paper3); }
+.card .yr { color: var(--oxide2); }
+.card.unk { background: #0a0d08; color: #5f7a55; box-shadow: inset 0 6px 0 #2a3a24; }
+.card .stamp.ok { color: #7ee07a; }
+.legend, .map-lbl { color: var(--ink); }
+.map-wrap { border-color: var(--paper3); }
+.mural-box { margin-top: 16px; padding: 12px 14px; border: 2px dashed var(--wax); }
+.mural-box h3 { margin: 0 0 6px; font: 10px/1.4 var(--pixel); color: var(--wax); }
+.mural-box p { margin: 0 0 6px; font-size: 21px; line-height: 1.08; }
+a.btn { text-decoration: none; }
+
+/* cápsula: impressão de matricial em formulário contínuo */
+.capdoc {
+  --paper: #f3f6ec; --paper2: #dfe9d4; --paper3: #b9c9a8; --sheet: #f8faf3; --ink: #1f2a1b; --ink2: #4b5a43; --oxide2: #2d5a27; --wax: #b5332a;
+  padding: 0 30px;
+  background:
+    radial-gradient(circle, #070a06 5px, transparent 5.6px) left 8px top 10px / 16px 26px repeat-y,
+    radial-gradient(circle, #070a06 5px, transparent 5.6px) right 8px top 10px / 16px 26px repeat-y,
+    linear-gradient(90deg, #e9eee0 0 30px, transparent 30px calc(100% - 30px), #e9eee0 calc(100% - 30px)),
+    repeating-linear-gradient(180deg, #f3f6ec 0 56px, #dcebd0 56px 112px);
+  color: var(--ink); text-shadow: none; border: 0; border-left: 2px dashed #9fb08f; border-right: 2px dashed #9fb08f;
+}
+.capdoc .x, .capdoc .btn { background-image: none; text-shadow: none; }
+.cap-head { color: var(--ink); background: none; border-bottom: 2px dashed var(--ink2); padding: 22px 130px 14px 8px; }
+#cap-num { color: var(--ink2); }
+#cap-tech { color: var(--ink); text-shadow: 1px 0 0 rgba(31, 42, 27, .35); }
+#cap-dates { color: var(--ink2); }
+.cap-head .seal { right: 64px; }
+.seal { border-radius: 4px; rotate: -8deg; background: transparent; box-shadow: none; border: 4px double var(--wax); color: var(--wax); font: 12px/1 var(--pixel); opacity: .85; }
+.cap-body { padding: 18px 8px 22px; }
+.cap-letter { background: rgba(255, 255, 255, .55); border-color: var(--paper3); }
+.cap-book { border-color: var(--ink2); }
+.code { background: #0f140d; color: #c8f7b4; border-color: #1f2a1b; }
+.code pre { text-shadow: 0 0 5px rgba(160, 255, 140, .3); }
+.stamp { text-shadow: none; }
+@media (max-width: 760px) {
+  .capdoc { padding: 0 22px; }
+  .cap-head { padding: 16px 56px 14px 6px; }
+  .cap-body { padding: 16px 4px; }
+}
